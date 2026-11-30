@@ -65,6 +65,11 @@ bun add hono @hono/service-worker
 bun add -D vite
 ```
 
+```sh [vlt]
+vlt install hono @hono/service-worker
+vlt install -D vite
+```
+
 :::
 
 ## 2. Hello World
@@ -160,6 +165,10 @@ pnpm run dev
 
 ```sh [bun]
 bun run dev
+```
+
+```sh [vlt]
+vlt run dev
 ```
 
 :::

@@ -42,6 +42,10 @@ bun create hono@latest my-app
 deno init --npm hono my-app
 ```
 
+```sh [vlt]
+vlt create hono@latest my-app
+```
+
 :::
 Move to `my-app` and install the dependencies.
 
@@ -65,6 +69,11 @@ pnpm i
 ```sh [bun]
 cd my-app
 bun i
+```
+
+```sh [vlt]
+cd my-app
+vlt install
 ```
 
 :::
@@ -124,6 +133,10 @@ yarn dev
 
 ```sh [pnpm]
 pnpm dev
+```
+
+```sh [vlt]
+vlt run dev
 ```
 
 :::
@@ -311,6 +324,10 @@ pnpm run build
 
 ```sh [bun]
 bun run build
+```
+
+```sh [vlt]
+vlt run build
 ```
 
 ::: info

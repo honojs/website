@@ -32,6 +32,12 @@ cd my-app
 bun i
 ```
 
+```sh [vlt]
+vlt create hono@latest my-app
+cd my-app
+vlt install
+```
+
 :::
 
 ## 2. Hello World

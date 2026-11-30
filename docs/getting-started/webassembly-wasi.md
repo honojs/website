@@ -78,6 +78,15 @@ bun add hono
 bun add -D @bytecodealliance/jco @bytecodealliance/componentize-js @bytecodealliance/jco-std
 ```
 
+```sh [vlt]
+mkdir my-app
+cd my-app
+vlt init
+vlt install hono
+vlt install -D @bytecodealliance/jco @bytecodealliance/componentize-js @bytecodealliance/jco-std
+vlt install -D rolldown
+```
+
 :::
 
 ::: info
@@ -105,6 +114,11 @@ pnpm exec tsc --init
 
 ```sh [bun]
 bun i
+```
+
+```sh [vlt]
+vlt install
+vlx -- tsc --init
 ```
 
 :::
@@ -234,6 +248,10 @@ pnpm exec rolldown -c
 bun build --target=bun --outfile=dist/component.js ./src/component.ts
 ```
 
+```sh [vlt]
+vlx -- rolldown -c
+```
+
 :::
 
 ::: info
@@ -260,6 +278,10 @@ pnpm exec jco componentize -w wit -o dist/component.wasm dist/component.js
 
 ```sh [bun]
 bun run jco componentize -w wit -o dist/component.wasm dist/component.js
+```
+
+```sh [vlt]
+vlx -- jco componentize -w wit -o dist/component.wasm dist/component.js
 ```
 
 :::
@@ -295,6 +317,10 @@ pnpm exec jco serve dist/component.wasm
 
 ```sh [bun]
 bun run jco serve dist/component.wasm
+```
+
+```sh [vlt]
+vlx -- jco serve dist/component.wasm
 ```
 
 :::

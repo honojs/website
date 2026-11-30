@@ -6,6 +6,7 @@ const packageManagers = new Set([
   'pnpm',
   'bun',
   'deno',
+  'vlt',
 ])
 const storageKey = 'hono:package-manager-tab'
 

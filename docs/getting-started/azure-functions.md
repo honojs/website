@@ -63,6 +63,10 @@ pnpm add @marplex/hono-azurefunc-adapter hono
 bun add @marplex/hono-azurefunc-adapter hono
 ```
 
+```sh [vlt]
+vlt install @marplex/hono-azurefunc-adapter hono
+```
+
 :::
 
 ## 3. Hello World
@@ -123,6 +127,10 @@ pnpm start
 bun run start
 ```
 
+```sh [vlt]
+vlt run start
+```
+
 :::
 
 ## 5. Deploy
@@ -149,6 +157,10 @@ pnpm build
 
 ```sh [bun]
 bun run build
+```
+
+```sh [vlt]
+vlt run build
 ```
 
 :::
