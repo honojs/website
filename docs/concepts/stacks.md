@@ -180,7 +180,11 @@ import {
   QueryClientProvider,
 } from '@tanstack/react-query'
 import type { AppType } from '../functions/api/[[route]]'
-import { hc, type InferResponseType, type InferRequestType } from 'hono/client'
+import {
+  hc,
+  type InferResponseType,
+  type InferRequestType,
+} from 'hono/client'
 
 const queryClient = new QueryClient()
 const client = hc<AppType>('/api')
