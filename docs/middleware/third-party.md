@@ -106,3 +106,4 @@ Most of this middleware leverages external libraries.
 - [StitchAPI (Typed, resilient API calls + SSE)](https://github.com/rejifald/StitchAPI/tree/main/packages/hono)
 - [tsyringe](https://github.com/honojs/middleware/tree/main/packages/tsyringe)
 - [User Agent based Blocker](https://github.com/honojs/middleware/tree/main/packages/ua-blocker)
+- [VeerSwap Crypto Address Validator](https://www.npmjs.com/package/hono-address-validator)
