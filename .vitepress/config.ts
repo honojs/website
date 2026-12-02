@@ -476,19 +476,10 @@ export default defineConfig({
       },
     ],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'twitter:domain', content: 'hono.dev' }],
-    [
-      'meta',
-      {
-        property: 'twitter:image',
-        content: 'https://hono.dev/images/hono-title.png',
-      },
-    ],
     [
       'meta',
       { property: 'twitter:card', content: 'summary_large_image' },
     ],
-    ['link', { rel: 'shortcut icon', href: '/favicon.ico' }],
     ['script', {}, kawaiiModeScript],
   ],
   transformHead(context) {
