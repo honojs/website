@@ -86,6 +86,7 @@ And the following.
 
 - [Drivly](https://driv.ly/) - Cloudflare Workers
 - [repeat.dev](https://repeat.dev/) - Cloudflare Workers
+- [MintBoon](https://mintboon.com/) - Node.js
 
 Do you want to see more? See [Who is using Hono in production?](https://github.com/orgs/honojs/discussions/1510).
 
