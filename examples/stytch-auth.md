@@ -42,6 +42,14 @@ bun add @hono/stytch-auth stytch
 bun add @stytch/react @stytch/vanilla-js
 ```
 
+```sh [vlt]
+# Backend
+vlt install @hono/stytch-auth stytch
+
+# Frontend
+vlt install @stytch/react @stytch/vanilla-js
+```
+
 :::
 
 ## Setup

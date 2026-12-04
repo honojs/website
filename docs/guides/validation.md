@@ -187,6 +187,10 @@ pnpm add zod
 bun add zod
 ```
 
+```sh [vlt]
+vlt install zod
+```
+
 :::
 
 Import `z` from `zod`.
@@ -250,6 +254,10 @@ pnpm add @hono/zod-validator
 bun add @hono/zod-validator
 ```
 
+```sh [vlt]
+vlt install @hono/zod-validator
+```
+
 :::
 
 And import `zValidator`.
@@ -300,6 +308,10 @@ pnpm add @hono/standard-validator
 bun add @hono/standard-validator
 ```
 
+```sh [vlt]
+vlt install @hono/standard-validator
+```
+
 :::
 
 Import `sValidator` from the package:
@@ -328,6 +340,10 @@ pnpm add zod
 
 ```sh [bun]
 bun add zod
+```
+
+```sh [vlt]
+vlt install zod
 ```
 
 :::
@@ -372,6 +388,10 @@ pnpm add valibot
 bun add valibot
 ```
 
+```sh [vlt]
+vlt install valibot
+```
+
 :::
 
 ```ts
@@ -412,6 +432,10 @@ pnpm add arktype
 
 ```sh [bun]
 bun add arktype
+```
+
+```sh [vlt]
+vlt install arktype
 ```
 
 :::

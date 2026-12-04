@@ -45,6 +45,10 @@ bun create hono@latest
 deno init --npm hono@latest
 ```
 
+```sh [vlt]
+vlt create hono@latest
+```
+
 :::
 
 ## Features

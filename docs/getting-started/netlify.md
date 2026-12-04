@@ -32,6 +32,10 @@ bun create hono@latest my-app
 deno init --npm hono my-app
 ```
 
+```sh [vlt]
+vlt create hono@latest my-app
+```
+
 :::
 
 Move into `my-app`.

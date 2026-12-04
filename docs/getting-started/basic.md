@@ -28,6 +28,10 @@ bun create hono@latest my-app
 deno init --npm hono@latest my-app
 ```
 
+```sh [vlt]
+vlt create hono@latest my-app
+```
+
 :::
 
 Then you will be asked which template you would like to use.
@@ -70,6 +74,11 @@ cd my-app
 bun i
 ```
 
+```sh [vlt]
+cd my-app
+vlt install
+```
+
 :::
 
 Once the package installation is complete, run the following command to start up a local server.
@@ -90,6 +99,10 @@ pnpm dev
 
 ```sh [bun]
 bun run dev
+```
+
+```sh [vlt]
+vlt run dev
 ```
 
 :::
@@ -133,6 +146,10 @@ pnpm dev
 
 ```sh [bun]
 bun run dev
+```
+
+```sh [vlt]
+vlt run dev
 ```
 
 :::

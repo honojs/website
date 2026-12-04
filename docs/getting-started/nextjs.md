@@ -33,6 +33,10 @@ bun create hono@latest my-app
 deno init --npm hono my-app
 ```
 
+```sh [vlt]
+vlt create hono@latest my-app
+```
+
 :::
 
 Move into `my-app` and install the dependencies.
@@ -57,6 +61,11 @@ pnpm i
 ```sh [bun]
 cd my-app
 bun i
+```
+
+```sh [vlt]
+cd my-app
+vlt install
 ```
 
 :::
@@ -106,6 +115,10 @@ pnpm dev
 bun run dev
 ```
 
+```sh [vlt]
+vlt run dev
+```
+
 :::
 
 Now, `/api/hello` just returns JSON, but if you build React UIs, you can create a full-stack application with Hono.
@@ -134,6 +147,10 @@ pnpm add @hono/node-server
 
 ```sh [bun]
 bun add @hono/node-server
+```
+
+```sh [vlt]
+vlt install @hono/node-server
 ```
 
 :::

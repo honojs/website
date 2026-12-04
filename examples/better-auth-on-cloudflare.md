@@ -86,6 +86,22 @@ bun add -d drizzle-kit
 bun add @neondatabase/serverless
 ```
 
+```sh [vlt]
+# Hono
+# > Select cloudflare-workers template
+vlt create hono
+
+# Better Auth
+vlt install better-auth
+
+# Drizzle ORM
+vlt install drizzle-orm
+vlt install --save-dev drizzle-kit
+
+# Neon
+vlt install @neondatabase/serverless
+```
+
 :::
 
 ### 2. Environment Variables

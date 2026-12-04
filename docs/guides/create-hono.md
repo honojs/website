@@ -36,6 +36,11 @@ bun create hono@latest my-app --template cloudflare-workers
 deno init --npm hono@latest my-app --template cloudflare-workers
 ```
 
+```sh [vlt]
+# Forwarding arguments to create-hono (vlt requires `--`)
+vlt create hono@latest my-app -- --template cloudflare-workers
+```
+
 :::
 
 ## Commonly used arguments

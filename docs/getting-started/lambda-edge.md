@@ -46,6 +46,14 @@ bun add hono @hono/lambda-edge
 mkdir lambda
 ```
 
+```sh [vlt]
+mkdir my-app
+cd my-app
+cdk init app -l typescript
+vlt install hono @hono/lambda-edge
+mkdir lambda
+```
+
 :::
 
 ## 2. Hello World

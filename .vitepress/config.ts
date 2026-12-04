@@ -524,6 +524,10 @@ export default defineConfig({
       groupIconVitePlugin({
         customIcon: {
           cloudflare: 'logos:cloudflare-workers-icon',
+          vlt: {
+            light: 'vscode-icons:file-type-light-vlt',
+            dark: 'vscode-icons:file-type-vlt',
+          },
         },
       }),
     ],

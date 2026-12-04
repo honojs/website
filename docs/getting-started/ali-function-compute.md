@@ -44,6 +44,15 @@ mkdir src
 touch src/index.ts
 ```
 
+```sh [vlt]
+mkdir my-app
+cd my-app
+vlt install hono hono-alibaba-cloud-fc3-adapter
+vlt install -D @serverless-devs/s esbuild
+mkdir src
+touch src/index.ts
+```
+
 :::
 
 ## 2. Hello World

@@ -55,6 +55,16 @@ mkdir lambda
 touch lambda/index.ts
 ```
 
+```sh [vlt]
+mkdir my-app
+cd my-app
+cdk init app -l typescript
+vlt install hono @hono/aws-lambda
+vlt install -D esbuild
+mkdir lambda
+touch lambda/index.ts
+```
+
 :::
 
 ## 2. Hello World

@@ -35,6 +35,10 @@ bun create hono@latest my-app
 deno init --npm hono my-app
 ```
 
+```sh [vlt]
+vlt create hono@latest my-app
+```
+
 :::
 
 Move to `my-app` and install the dependencies.
@@ -59,6 +63,11 @@ pnpm i
 ```sh [bun]
 cd my-app
 bun i
+```
+
+```sh [vlt]
+cd my-app
+vlt install
 ```
 
 :::
@@ -98,6 +107,10 @@ pnpm dev
 bun run dev
 ```
 
+```sh [vlt]
+vlt run dev
+```
+
 :::
 
 ### Change port number
@@ -128,6 +141,10 @@ pnpm run deploy
 
 ```sh [bun]
 bun run deploy
+```
+
+```sh [vlt]
+vlt run deploy
 ```
 
 :::
@@ -191,6 +208,10 @@ pnpm add -D @cloudflare/workers-types
 
 ```sh [bun]
 bun add --dev @cloudflare/workers-types
+```
+
+```sh [vlt]
+vlt install --save-dev @cloudflare/workers-types
 ```
 
 :::
