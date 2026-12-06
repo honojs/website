@@ -121,7 +121,7 @@ In this way, you can test it as like an End-to-End.
 
 ## Env
 
-To set `c.env` for testing, you can pass it as the 3rd parameter to `app.request`. This is useful for mocking values like [Cloudflare Workers Bindings](https://hono.dev/getting-started/cloudflare-workers#bindings):
+To set `c.env` for testing, you can pass it as the 3rd parameter to `app.request`. This is useful for mocking values like [Cloudflare Workers Bindings](/docs/getting-started/cloudflare-workers#bindings):
 
 ```ts
 const MOCK_ENV = {
