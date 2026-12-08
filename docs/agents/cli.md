@@ -34,11 +34,13 @@ On failure, `error.suggestions` says what to try next, and `error.docs` points t
 | `hono routes [file]`         | Show routes of your Hono app                           |
 | `hono request [path] [file]` | Send a request to your app using `app.request()`       |
 | `hono batch <source> [file]` | Run multiple requests from JSONL using `app.request()` |
+| `hono browse <path> [file]`  | Load a page, run its JavaScript, fill and click        |
 | `hono snapshot [file]`       | Print the current behavior as batch JSONL lines        |
 | `hono diff`                  | Show what your uncommitted changes change              |
 | `hono benchmark [file]`      | Measure the performance of your Hono app               |
 | `hono ssg [file]`            | Generate static files from your Hono app               |
 | `hono init`                  | Add a Hono app to the current directory                |
+| `hono agent-init`            | Tell coding agents in this project to use Hono CLI     |
 
 `file` is the path to your app file. When omitted, the app is found in `src/index.ts`, `src/index.tsx`, `src/index.js`, or `src/index.jsx`. TypeScript and JSX are supported.
 

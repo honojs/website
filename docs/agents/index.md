@@ -24,7 +24,7 @@ To find the right page, start from [`/llms.txt`](/llms.txt). It lists every page
 
 ## Hono Skills
 
-[Hono Skills](https://github.com/honojs/skills) are [Agent Skills](https://agentskills.io) for Hono. The `hono` skill gives an agent an inline API reference and the way to test requests with Hono CLI. The `hono-jsx` skill covers UI with `hono/jsx`.
+[Hono Skills](https://github.com/honojs/skills) are [Agent Skills](https://agentskills.io) for Hono. The `hono` skill gives an agent an inline API reference and the way to test requests with Hono CLI. The `hono-jsx` skill covers UI with `hono/jsx`. The `hono-void` skill covers checking a [Void](https://void.cloud) app with Hono CLI.
 
 Install them with [skills.sh](https://skills.sh) or [GitHub CLI](https://cli.github.com). Both put the skills where your agent reads them.
 
@@ -35,6 +35,7 @@ npx skills add honojs/skills
 # GitHub CLI
 gh skill install honojs/skills hono
 gh skill install honojs/skills hono-jsx
+gh skill install honojs/skills hono-void
 ```
 
 ## Hono CLI
