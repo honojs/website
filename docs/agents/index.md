@@ -12,6 +12,14 @@ npm create hono@latest my-app
 
 The templates come with what an agent needs: an `AGENTS.md` that tells the agent how to check the app, and [Hono CLI](/docs/agents/cli) as a dev dependency. Nothing else to set up.
 
+In a project that already exists, run one command:
+
+```sh
+npx @hono/cli agent-init
+```
+
+It adds Hono CLI to the project and writes how to use it into `AGENTS.md`. It also works in a project built on Hono, such as [Void](https://void.cloud).
+
 ## Documentation for agents
 
 Every page on this site is available as Markdown. Fetch it with the `Accept: text/markdown` header:
@@ -54,7 +62,9 @@ hono diff            # what changed vs the last commit
 
 ## AGENTS.md
 
-Agents follow the way your project says to run and check things. One line in `AGENTS.md` is enough to make them use Hono CLI instead of a dev server. The agent learns the rest from `hono --help`. The create-hono templates already have it.
+Agents follow the way your project says to run and check things. `npx @hono/cli agent-init` writes it for you, and the create-hono templates already have it.
+
+To write it by hand, one line in `AGENTS.md` is enough to make them use Hono CLI instead of a dev server. The agent learns the rest from `hono --help`.
 
 ```md
 ## Hono CLI

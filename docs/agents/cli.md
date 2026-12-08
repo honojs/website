@@ -2,9 +2,25 @@
 
 Hono CLI (`hono`) is a command-line tool for Hono, made for coding agents. It loads your Hono app directly, so an agent can inspect and test the app without starting a server. Commands print JSON by default. `routes`, `request`, `benchmark`, and `ssg` take `--plain` when a human reads the output.
 
+## Quick Start
+
+Run this in your Hono project:
+
+```sh
+npx @hono/cli agent-init
+```
+
+It adds `@hono/cli` to the project, and writes how to use it into `AGENTS.md`. From then on, your coding agent checks its work with Hono CLI, without starting a server. See [`agent-init`](#agent-init).
+
+Try it yourself:
+
+```sh
+npx hono request /
+```
+
 ## Installation
 
-Install it in your project. Coding agents find it in `package.json`.
+If you only want the command, install it in your project. Coding agents find it in `package.json`.
 
 ```sh
 npm install -D @hono/cli
@@ -287,6 +303,32 @@ A file that already exists is never overwritten. It is listed in `skipped`. `pac
     "detectedFrom": "wrangler.jsonc",
     "written": ["src/index.ts"],
     "skipped": ["wrangler.jsonc"]
+  }
+}
+```
+
+### agent-init
+
+Tell coding agents in the current project to check their changes with Hono CLI. Use it in a project that was not made with `npm create hono`.
+
+```sh
+npx @hono/cli agent-init
+```
+
+- `--no-install` - do not add `@hono/cli` to `devDependencies`
+
+It writes a "Hono CLI" block to `AGENTS.md`, or to `CLAUDE.md` when only that exists, and adds `@hono/cli` to `devDependencies` with the package manager of the lockfile. Running it again replaces the block in place.
+
+The block has extra lines for the project: a [Void](https://void.cloud) app, a Cloudflare Workers app, or a plain Hono app. The commands in the block use your package manager, such as `pnpm exec hono` in a pnpm project.
+
+```json
+{
+  "ok": true,
+  "data": {
+    "framework": "hono",
+    "file": "AGENTS.md",
+    "action": "created",
+    "added": "@hono/cli@1.0.0"
   }
 }
 ```
