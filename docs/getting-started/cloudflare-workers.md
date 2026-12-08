@@ -2,7 +2,7 @@
 
 [Cloudflare Workers](https://workers.cloudflare.com) is a JavaScript edge runtime on Cloudflare CDN.
 
-The starter uses [Vite](https://vite.dev) with the [`@cloudflare/vite-plugin`](https://developers.cloudflare.com/workers/vite-plugin/) and the `cf` CLI of Cloudflare. You develop the application locally and publish it with a few commands. The `cf` CLI is in beta.
+The starter uses [Vite](https://vite.dev) with the [`@cloudflare/vite-plugin`](https://developers.cloudflare.com/workers/vite-plugin/) and the `cf` CLI of Cloudflare. You develop the application locally and publish it with a few commands. The `cf` CLI is in beta, and it needs Node.js `^22.23.0`, `^24.22.0`, or `^26.12.0`.
 
 If your project uses [Wrangler](https://developers.cloudflare.com/workers/wrangler/), see [Using Wrangler](#using-wrangler).
 
