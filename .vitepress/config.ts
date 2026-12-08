@@ -33,10 +33,6 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         text: 'Cloudflare Workers',
         link: '/docs/getting-started/cloudflare-workers',
       },
-      {
-        text: 'Cloudflare Workers + Vite',
-        link: '/docs/getting-started/cloudflare-workers-vite',
-      },
       { text: 'Deno', link: '/docs/getting-started/deno' },
       { text: 'Bun', link: '/docs/getting-started/bun' },
       {
@@ -101,7 +97,10 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
     text: 'Guides',
     collapsed: true,
     items: [
-      { text: 'Migrating to v5', link: '/docs/guides/migrating-to-v5' },
+      {
+        text: 'Migrating to v5',
+        link: '/docs/guides/migrating-to-v5',
+      },
       { text: 'create-hono', link: '/docs/guides/create-hono' },
       { text: 'Middleware', link: '/docs/guides/middleware' },
       { text: 'Helpers', link: '/docs/guides/helpers' },
@@ -113,6 +112,7 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         text: 'Client Components',
         link: '/docs/guides/jsx-dom',
       },
+      { text: 'Signals', link: '/docs/guides/jsx-signal' },
       { text: 'Testing', link: '/docs/guides/testing' },
       {
         text: 'Validation',
@@ -147,6 +147,7 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
       { text: 'css', link: '/docs/helpers/css' },
       { text: 'Dev', link: '/docs/helpers/dev' },
       { text: 'Factory', link: '/docs/helpers/factory' },
+      { text: 'Handler', link: '/docs/helpers/handler' },
       { text: 'html', link: '/docs/helpers/html' },
       { text: 'JWT', link: '/docs/helpers/jwt' },
       { text: 'Proxy', link: '/docs/helpers/proxy' },
@@ -505,7 +506,10 @@ export default defineConfig({
         },
       ])
     }
-    if (relativePath.startsWith('docs/') || relativePath.startsWith('examples/')) {
+    if (
+      relativePath.startsWith('docs/') ||
+      relativePath.startsWith('examples/')
+    ) {
       head.push([
         'link',
         {

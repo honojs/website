@@ -7,10 +7,18 @@ Hono is a good fit for coding agents. The API is small and built on Web Standard
 Create a project, then run your agent in it.
 
 ```sh
-npm create hono@next my-app
+npm create hono@latest my-app
 ```
 
 The templates come with what an agent needs: an `AGENTS.md` that tells the agent how to check the app, and [Hono CLI](/docs/agents/cli) as a dev dependency. Nothing else to set up.
+
+In a project that already exists, run one command:
+
+```sh
+npx @hono/cli agent-init
+```
+
+It adds Hono CLI to the project and writes how to use it into `AGENTS.md`. It also works in a project built on Hono, such as [Void](https://void.cloud).
 
 ## Documentation for agents
 
@@ -24,7 +32,7 @@ To find the right page, start from [`/llms.txt`](/llms.txt). It lists every page
 
 ## Hono Skills
 
-[Hono Skills](https://github.com/honojs/skills) are [Agent Skills](https://agentskills.io) for Hono. The `hono` skill gives an agent an inline API reference and the way to test requests with Hono CLI. The `hono-jsx` skill covers UI with `hono/jsx`.
+[Hono Skills](https://github.com/honojs/skills) are [Agent Skills](https://agentskills.io) for Hono. The `hono` skill gives an agent an inline API reference and the way to test requests with Hono CLI. The `hono-jsx` skill covers UI with `hono/jsx`. The `hono-void` skill covers checking a [Void](https://void.cloud) app with Hono CLI.
 
 Install them with [skills.sh](https://skills.sh) or [GitHub CLI](https://cli.github.com). Both put the skills where your agent reads them.
 
@@ -35,6 +43,7 @@ npx skills add honojs/skills
 # GitHub CLI
 gh skill install honojs/skills hono
 gh skill install honojs/skills hono-jsx
+gh skill install honojs/skills hono-void
 ```
 
 ## Hono CLI
@@ -53,7 +62,9 @@ hono diff            # what changed vs the last commit
 
 ## AGENTS.md
 
-Agents follow the way your project says to run and check things. One line in `AGENTS.md` is enough to make them use Hono CLI instead of a dev server. The agent learns the rest from `hono --help`. The create-hono templates already have it.
+Agents follow the way your project says to run and check things. `npx @hono/cli agent-init` writes it for you, and the create-hono templates already have it.
+
+To write it by hand, one line in `AGENTS.md` is enough to make them use Hono CLI instead of a dev server. The agent learns the rest from `hono --help`.
 
 ```md
 ## Hono CLI
