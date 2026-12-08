@@ -25,6 +25,7 @@ app.get('/cookie', (c) => {
 - [css](/docs/helpers/css)
 - [Dev](/docs/helpers/dev)
 - [Factory](/docs/helpers/factory)
+- [Handler](/docs/helpers/handler)
 - [html](/docs/helpers/html)
 - [JWT](/docs/helpers/jwt)
 - [SSG](/docs/helpers/ssg)

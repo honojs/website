@@ -5,10 +5,10 @@ However, there are best practices that are better to follow.
 
 ## Use `defineHandler()`
 
-Write handlers with [`defineHandler()`](/docs/helpers/factory#definehandler) from `hono/factory`. A value from the request should be validated, so validate it there: pass a [Standard Schema](https://standardschema.dev/), such as a Zod or Valibot schema, for each target of the request, like `param`, `query`, or `json`. The validated values come as the second argument with the types, and the request is rejected with `400 Bad Request` before the handler runs. The returned value is converted to a Response, so you can return a plain object.
+Write handlers with [`defineHandler()`](/docs/helpers/handler#definehandler) from `hono/handler`. A value from the request should be validated, so validate it there: pass a [Standard Schema](https://standardschema.dev/), such as a Zod or Valibot schema, for each target of the request, like `param`, `query`, or `json`. The validated values come as the second argument with the types, and the request is rejected with `400 Bad Request` before the handler runs. The returned value is converted to a Response, so you can return a plain object.
 
 ```ts
-import { defineHandler } from 'hono/factory'
+import { defineHandler } from 'hono/handler'
 import * as z from 'zod'
 
 app.post(
@@ -55,7 +55,7 @@ app.get(
 Middleware that belongs to one handler, such as authentication, goes before the handler in `defineHandler()`. The `Env` of the middleware flows into the handler, so `c.get()` is typed. Middleware for many routes still goes in `app.use()`.
 
 ```ts
-import { defineHandler, defineMiddleware } from 'hono/factory'
+import { defineHandler, defineMiddleware } from 'hono/handler'
 
 const auth = defineMiddleware<{ Variables: { user: User } }>(
   async (c, next) => {
@@ -83,7 +83,7 @@ If your application has `/authors` and `/books` endpoints and you wish to separa
 ```ts
 // authors.ts
 import { Hono } from 'hono'
-import { defineHandler } from 'hono/factory'
+import { defineHandler } from 'hono/handler'
 import * as z from 'zod'
 
 const app = new Hono()
@@ -114,7 +114,7 @@ export default app
 ```ts
 // books.ts
 import { Hono } from 'hono'
-import { defineHandler } from 'hono/factory'
+import { defineHandler } from 'hono/handler'
 import * as z from 'zod'
 
 const app = new Hono()
@@ -199,7 +199,7 @@ However, if you want to use the `RPC` feature, you can get the correct type by c
 ```ts
 // authors.ts
 import { Hono } from 'hono'
-import { defineHandler } from 'hono/factory'
+import { defineHandler } from 'hono/handler'
 import * as z from 'zod'
 
 const app = new Hono()
