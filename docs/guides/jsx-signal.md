@@ -4,6 +4,8 @@
 
 On the client, we recommend signals rather than hooks such as `useState()`. They are small, and they update only the part of the page that reads the value.
 
+From v5, we do not add new features to the hooks. If signals work well, the hooks that a signal can replace may be deprecated in the future. See [the discussion](https://github.com/honojs/hono/issues/5706).
+
 ::: warning
 `hono/jsx/signal` is experimental. The behavior in a component might be changed in 5.x.
 :::

@@ -50,6 +50,10 @@ You can see full example code here: [Counter example](https://github.com/honojs/
 
 ## Hooks compatible with React
 
+::: tip
+For new code, use [Signals](/docs/guides/jsx-signal) where you can. From v5, we do not add new features to the hooks, and the hooks that a signal can replace, such as `useState()`, may be deprecated in the future. See [the discussion](https://github.com/honojs/hono/issues/5706).
+:::
+
 hono/jsx/dom has Hooks that are compatible or partially compatible with React. You can learn about these APIs by looking at [the React documentation](https://react.dev/reference/react/hooks).
 
 - `useState()`
