@@ -349,6 +349,10 @@ export const sidebarsExamples = (): DefaultTheme.SidebarItem[] => [
         link: '/examples/prisma',
       },
       {
+        text: 'Drizzle on Cloudflare',
+        link: '/examples/drizzle',
+      },
+      {
         text: 'Better Auth',
         link: '/examples/better-auth',
       },
