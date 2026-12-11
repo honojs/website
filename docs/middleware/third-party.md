@@ -68,6 +68,7 @@ Most of this middleware leverages external libraries.
 - [mcp-use (MCP Server)](https://github.com/mcp-use/mcp-use)
 - [hono-mcp-bridge (Expose routes as MCP tools)](https://github.com/serikshaikamalov/hono-mcp-bridge)
 - [chanx-js (Typed WebSockets with AsyncAPI docs)](https://js.chanx.dev/server/integrations/hono)
+- [InertiaJS](https://github.com/dogbyte-labs/hono-inertiajs)
 
 ### Transpiler
 
