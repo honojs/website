@@ -16,6 +16,7 @@ Most of this middleware leverages external libraries.
 - [SSOJet Auth](https://github.com/ssojet/ssojet-hono)
 - [Stytch Auth](https://github.com/honojs/middleware/tree/main/packages/stytch-auth)
 - [Shopify Auth](https://github.com/besart-k/hono-shopify-auth)
+- [Workload Authorization Grant (WAG)](https://github.com/agentregistrar/hono-wag)
 
 ### Validators
 
