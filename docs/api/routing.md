@@ -14,6 +14,7 @@ app.get('/', (c) => c.text('GET /'))
 app.post('/', (c) => c.text('POST /'))
 app.put('/', (c) => c.text('PUT /'))
 app.delete('/', (c) => c.text('DELETE /'))
+app.query('/', (c) => c.text('QUERY /'))
 
 // Wildcard
 app.get('/wild/*/card', (c) => {
@@ -135,6 +136,8 @@ book.post('/', (c) => c.text('Create Book')) // POST /book
 const app = new Hono()
 app.route('/book', book)
 ```
+
+The first argument of `route()` is a path. A `*` in it matches one segment, so `app.route('/book/*', book)` puts the routes under `/book/<any segment>/`, not under `/book`.
 
 ## Grouping without changing base
 

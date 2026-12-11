@@ -58,11 +58,15 @@ Deno.serve({ port: 8787 }, app.fetch) // [!code ++]
 
 ## Serve static files
 
-To serve static files, use `serveStatic` imported from `hono/deno`.
+To serve static files, use `serveStatic` from the `@hono/deno` package.
+
+```sh
+deno add jsr:@hono/deno
+```
 
 ```ts
 import { Hono } from 'hono'
-import { serveStatic } from 'hono/deno'
+import { serveStatic } from '@hono/deno'
 
 const app = new Hono()
 
@@ -169,7 +173,7 @@ app.get(
 Deno Deploy is a serverless platform for running JavaScript and TypeScript applications in the cloud.
 It provides a management plane for deploying and running applications through integrations like GitHub deployment.
 
-Hono also works on Deno Deploy. Please refer to [the official document](https://docs.deno.com/deploy/manual/).
+Hono also works on Deno Deploy. Please refer to [the official document](https://docs.deno.com/deploy/).
 
 ## Testing
 

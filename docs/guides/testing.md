@@ -8,7 +8,7 @@ The way to create a test environment differs from each runtime, but the basic st
 In this section, let's test with Cloudflare Workers and [Vitest].
 
 ::: tip
-Cloudflare recommends using [Vitest] with [@cloudflare/vitest-pool-workers](https://www.npmjs.com/package/@cloudflare/vitest-pool-workers). For more details, please refer to [Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) in the Cloudflare Workers docs.
+Cloudflare recommends using [Vitest] with [@cloudflare/vitest-plugin](https://www.npmjs.com/package/@cloudflare/vitest-plugin). For more details, please refer to [Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) in the Cloudflare Workers docs.
 :::
 
 ## Request and Response
@@ -121,7 +121,7 @@ In this way, you can test it as like an End-to-End.
 
 ## Env
 
-To set `c.env` for testing, you can pass it as the 3rd parameter to `app.request`. This is useful for mocking values like [Cloudflare Workers Bindings](https://hono.dev/getting-started/cloudflare-workers#bindings):
+To set `c.env` for testing, you can pass it as the 3rd parameter to `app.request`. This is useful for mocking values like [Cloudflare Workers Bindings](/docs/getting-started/cloudflare-workers#bindings):
 
 ```ts
 const MOCK_ENV = {

@@ -47,13 +47,15 @@ deno init --npm hono@latest
 
 :::
 
+The project comes with an `AGENTS.md` and [Hono CLI](/docs/agents/cli), so your coding agent is ready to go. See [Hono for Coding Agents](/docs/agents/).
+
 ## Features
 
 - **Ultrafast** 🚀 - The router `RegExpRouter` is really fast. Not using linear loops. Fast.
 - **Lightweight** 🪶 - The `hono/tiny` preset is under 14kB. Hono has zero dependencies and uses only the Web Standards.
 - **Multi-runtime** 🌍 - Works on Cloudflare Workers, Fastly Compute, Deno, Bun, AWS Lambda, or Node.js. The same code runs on all platforms.
 - **Batteries Included** 🔋 - Hono has built-in middleware, custom middleware, third-party middleware, and helpers. Batteries included.
-- **Delightful DX** 😃 - Super clean APIs. First-class TypeScript support. Now, we've got "Types".
+- **Delightful DX** 😃 - Super clean APIs and first-class TypeScript support. Create a project with create-hono and your coding agent is ready to go.
 
 ## Use-cases
 
@@ -70,16 +72,17 @@ Here are some examples of use-cases.
 
 ## Who is using Hono?
 
-| Project                                                                            | Platform           | What for?                                                                                                   |
-| ---------------------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| [cdnjs](https://cdnjs.com)                                                         | Cloudflare Workers | A free and open-source CDN service. _Hono is used for the API server_.                                      |
-| [Cloudflare D1](https://www.cloudflare.com/developer-platform/d1/)                 | Cloudflare Workers | Serverless SQL databases. _Hono is used for the internal API server_.                                       |
-| [Cloudflare Workers KV](https://www.cloudflare.com/developer-platform/workers-kv/) | Cloudflare Workers | Serverless key-value database. _Hono is used for the internal API server_.                                  |
-| [BaseAI](https://baseai.dev)                                                       | Local AI Server    | Serverless AI agent pipes with memory. An open-source agentic AI framework for web. _API server with Hono_. |
-| [Unkey](https://unkey.dev)                                                         | Cloudflare Workers | An open-source API authentication and authorization. _Hono is used for the API server_.                     |
-| [OpenStatus](https://openstatus.dev)                                               | Bun                | An open-source website & API monitoring platform. _Hono is used for the API server_.                        |
-| [Deno Benchmarks](https://deno.com/benchmarks)                                     | Deno               | A secure TypeScript runtime built on V8. _Hono is used for benchmarking_.                                   |
-| [Clerk](https://clerk.com)                                                         | Cloudflare Workers | An open-source User Management Platform. _Hono is used for the API server_.                                 |
+| Project                                                            | Platform           | What for?                                                                                                   |
+| ------------------------------------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| [cdnjs](https://cdnjs.com)                                         | Cloudflare Workers | A free and open-source CDN service. _Hono is used for the API server_.                                      |
+| [Cloudflare D1](https://www.cloudflare.com/developer-platform/d1/) | Cloudflare Workers | Serverless SQL databases. _Hono is used for the internal API server_.                                       |
+| [Cloudflare Workers KV](https://developers.cloudflare.com/kv/)     | Cloudflare Workers | Serverless key-value database. _Hono is used for the internal API server_.                                  |
+| [BaseAI](https://baseai.dev)                                       | Local AI Server    | Serverless AI agent pipes with memory. An open-source agentic AI framework for web. _API server with Hono_. |
+| [Unkey](https://unkey.dev)                                         | Cloudflare Workers | An open-source API authentication and authorization. _Hono is used for the API server_.                     |
+| [OpenStatus](https://openstatus.dev)                               | Bun                | An open-source website & API monitoring platform. _Hono is used for the API server_.                        |
+| [Deno Benchmarks](https://deno.com/benchmarks)                     | Deno               | A secure TypeScript runtime built on V8. _Hono is used for benchmarking_.                                   |
+| [Clerk](https://clerk.com)                                         | Cloudflare Workers | An open-source User Management Platform. _Hono is used for the API server_.                                 |
+| [PostHog](https://posthog.com)                                     | Node.js            | The open-source platform for building self-driving products. _Hono is used for the MCP server_.             |
 
 And the following.
 
@@ -138,7 +141,6 @@ See [more information about routes](/docs/concepts/routers).
 Thanks to the use of the **Web Standards**, Hono works on a lot of platforms.
 
 - Cloudflare Workers
-- Cloudflare Pages
 - Fastly Compute
 - Deno
 - Bun

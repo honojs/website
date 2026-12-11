@@ -163,10 +163,36 @@ If this value is set, then the value is retrieved from the cookie header using t
 
 The name of the header to look for the JWT token. The default is `Authorization`.
 
+### <Badge type="info" text="optional" /> realm: `string`
+
+The protection space described by the `realm` parameter of the `WWW-Authenticate` challenge header returned on `401` responses. The default is the request URL.
+
 ### <Badge type="info" text="optional" /> verification: `VerifyOptions`
 
 Configure claim validation behavior in addition to signature verification:
 
-- `iss`: expected issuer.
-- `aud`: expected audience.
-- `exp`, `nbf`, `iat`: enabled by default, can be disabled if needed.
+[Keep in sync with jwt.md]: #
+
+#### <Badge type="info" text="optional" /> VerifyOptions.iss: `string | RegExp`
+
+The expected issuer used for token verification. The `iss` claim will **not** be checked if this isn't set.
+
+#### <Badge type="info" text="optional" /> VerifyOptions.aud: `string | string[] | RegExp`
+
+The expected audience used for token verification. If this is set, the token must include an `aud` claim and at least one audience value must match.
+
+#### <Badge type="info" text="optional" /> VerifyOptions.nbf: `boolean`
+
+The `nbf` (not before) claim will be verified if present and this is set to `true`. The default is `true`.
+
+#### <Badge type="info" text="optional" /> VerifyOptions.iat: `boolean`
+
+The `iat` (issued at) claim will be verified if present and this is set to `true`. The default is `true`.
+
+#### <Badge type="info" text="optional" /> VerifyOptions.exp: `boolean`
+
+The `exp` (expiration time) claim will be verified if present and this is set to `true`. The default is `true`.
+
+#### <Badge type="info" text="optional" /> VerifyOptions.typ: `string | string[]`
+
+The expected `typ` header of the token, for example `at+jwt` for OAuth 2.0 access tokens ([RFC 9068](https://www.rfc-editor.org/rfc/rfc9068)). If this is set, the token must have one of these values, and a token without `typ` is rejected. If this is not set, only `JWT` or no `typ` is accepted, so one kind of token is not taken for another.

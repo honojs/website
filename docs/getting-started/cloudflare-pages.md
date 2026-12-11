@@ -1,5 +1,9 @@
 # Cloudflare Pages
 
+::: warning
+For new projects, Cloudflare now recommends using [Cloudflare Workers](/docs/getting-started/cloudflare-workers) instead of Cloudflare Pages. Workers supports static assets and offers a broader set of features. The `hono/cloudflare-pages` adapter is removed in Hono v5, without a replacement. This page is for Hono v4.
+:::
+
 [Cloudflare Pages](https://pages.cloudflare.com) is an edge platform for full-stack web applications.
 It serves static files and dynamic content provided by Cloudflare Workers.
 

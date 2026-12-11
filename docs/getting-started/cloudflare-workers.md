@@ -2,10 +2,9 @@
 
 [Cloudflare Workers](https://workers.cloudflare.com) is a JavaScript edge runtime on Cloudflare CDN.
 
-You can develop the application locally and publish it with a few commands using [Wrangler](https://developers.cloudflare.com/workers/wrangler/).
-Wrangler includes transcompiler, so we can write the code with TypeScript.
+The starter uses [Vite](https://vite.dev) with the [`@cloudflare/vite-plugin`](https://developers.cloudflare.com/workers/vite-plugin/) and the `cf` CLI of Cloudflare. You develop the application locally and publish it with a few commands. The `cf` CLI is in beta, and it needs Node.js `^22.23.0`, `^24.22.0`, or `^26.12.0`.
 
-Let’s make your first application for Cloudflare Workers with Hono.
+If your project uses [Wrangler](https://developers.cloudflare.com/workers/wrangler/), see [Using Wrangler](#using-wrangler).
 
 ## 1. Setup
 
@@ -63,6 +62,19 @@ bun i
 
 :::
 
+Below is a basic directory structure.
+
+```text
+./
+├── AGENTS.md // How a coding agent runs and checks the app.
+├── cloudflare.config.ts // The Worker and its bindings.
+├── package.json
+├── src
+│   └── index.ts // The Hono app.
+├── tsconfig.json
+└── vite.config.ts
+```
+
 ## 2. Hello World
 
 Edit `src/index.ts` like below.
@@ -78,7 +90,7 @@ export default app
 
 ## 3. Run
 
-Run the development server locally. Then, access `http://localhost:8787` in your web browser.
+Run the development server locally. Then, access `http://localhost:5173` in your web browser.
 
 ::: code-group
 
@@ -100,17 +112,15 @@ bun run dev
 
 :::
 
-### Change port number
+You can also send a request without the server, using [Hono CLI](/docs/agents/cli). It is in the starter.
 
-If you need to change the port number you can follow the instructions here to update `wrangler.toml` / `wrangler.json` / `wrangler.jsonc` files:
-[Wrangler Configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#local-development-settings)
-
-Or, you can follow the instructions here to set CLI options:
-[Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/commands/#dev)
+```sh
+npx hono request /
+```
 
 ## 4. Deploy
 
-If you have a Cloudflare account, you can deploy to Cloudflare. In `package.json`, `$npm_execpath` needs to be changed to your package manager of choice.
+If you have a Cloudflare account, you can deploy to Cloudflare.
 
 ::: code-group
 
@@ -134,6 +144,108 @@ bun run deploy
 
 That's all!
 
+## Bindings
+
+In the Cloudflare Workers, we can bind the environment values, KV namespace, R2 bucket, or Durable Object. Declare them in `cloudflare.config.ts` with the `bindings` helpers. No ID is needed for local development.
+
+```ts
+import { bindings, defineConfig } from 'cf/config'
+import * as entrypoint from './src/index.ts' with { type: 'cf-worker' }
+
+export default defineConfig({
+  worker: {
+    name: 'my-app',
+    compatibilityDate: '2026-10-06',
+    entrypoint,
+    env: {
+      MY_KV: bindings.kv(),
+      MY_BUCKET: bindings.r2(),
+      MY_NAME: bindings.text('Hono'),
+    },
+  },
+})
+```
+
+Then generate the types. The `typecheck` script writes the `Env` type from the config.
+
+::: code-group
+
+```sh [npm]
+npm run typecheck
+```
+
+```sh [yarn]
+yarn typecheck
+```
+
+```sh [pnpm]
+pnpm run typecheck
+```
+
+```sh [bun]
+bun run typecheck
+```
+
+:::
+
+Pass `Env` to the `Hono` as generics, and access the bindings in `c.env`.
+
+```ts
+const app = new Hono<{ Bindings: Env }>()
+
+app.put('/upload/:key', async (c) => {
+  const key = c.req.param('key')
+  await c.env.MY_BUCKET.put(key, c.req.raw.body)
+  return c.text(`Put ${key} successfully!`)
+})
+```
+
+`hono request` also has the local bindings in `c.env`.
+
+### Secrets
+
+Declare a secret, such as a password or an API token, with `bindings.secret()`.
+
+```ts
+env: {
+  API_TOKEN: bindings.secret(),
+}
+```
+
+For local development, put its value in a `.dev.vars` file in the root directory of the project. Do not commit this file.
+
+```
+API_TOKEN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+```
+
+Then get it from `c.env.API_TOKEN`.
+
+::: info
+By default, `process.env` is not available in Cloudflare Workers, so it is recommended to get environment variables from `c.env`. If you want to use it, you need to enable [`nodejs_compat_populate_process_env`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-auto-populating-processenv) flag. You can also import `env` from `cloudflare:workers`. For details, please see [How to access `env` on Cloudflare docs](https://developers.cloudflare.com/workers/runtime-apis/bindings/#how-to-access-env)
+:::
+
+## Using Variables in Middleware
+
+If you want to use Variables or Secret Variables in Middleware, for example, "username" or "password" in Basic Authentication Middleware, you need to write like the following.
+
+```ts
+import { basicAuth } from 'hono/basic-auth'
+
+const app = new Hono<{ Bindings: Env }>()
+
+//...
+
+app.use('/auth/*', async (c, next) => {
+  const auth = basicAuth({
+    username: c.env.USERNAME,
+    password: c.env.PASSWORD,
+  })
+  return auth(c, next)
+})
+```
+
+The same is applied to Bearer Authentication Middleware, JWT Authentication, or others.
+
 ## Using Hono with other event handlers
 
 You can integrate Hono with other event handlers (such as `scheduled`) in _Module Worker mode_.
@@ -149,56 +261,10 @@ export default {
 }
 ```
 
-## Serve static files
-
-If you want to serve static files, you can use [the Static Assets feature](https://developers.cloudflare.com/workers/static-assets/) of Cloudflare Workers. Specify the directory for the files in `wrangler.toml`:
-
-```toml
-assets = { directory = "public" }
-```
-
-Then create the `public` directory and place the files there. For instance, `./public/static/hello.txt` will be served as `/static/hello.txt`.
-
-```
-.
-├── package.json
-├── public
-│   ├── favicon.ico
-│   └── static
-│       └── hello.txt
-├── src
-│   └── index.ts
-└── wrangler.toml
-```
-
-## Types
-
-You have to install `@cloudflare/workers-types` if you want to have workers types.
-
-::: code-group
-
-```sh [npm]
-npm i --save-dev @cloudflare/workers-types
-```
-
-```sh [yarn]
-yarn add -D @cloudflare/workers-types
-```
-
-```sh [pnpm]
-pnpm add -D @cloudflare/workers-types
-```
-
-```sh [bun]
-bun add --dev @cloudflare/workers-types
-```
-
-:::
-
 ## Testing
 
-For testing, we recommend using `@cloudflare/vitest-pool-workers`.
-Refer to [examples](https://github.com/honojs/examples) for setting it up.
+For testing, we recommend using `@cloudflare/vitest-plugin`.
+Refer to [Cloudflare Testing](/examples/cloudflare-vitest) for setting it up.
 
 If there is the application below.
 
@@ -220,60 +286,55 @@ describe('Test the application', () => {
 })
 ```
 
-## Bindings
+## Using Wrangler
 
-In the Cloudflare Workers, we can bind the environment values, KV namespace, R2 bucket, or Durable Object. You can access them in `c.env`. It will have the types if you pass the "_type definition_" for the bindings to the `Hono` as generics.
+Hono also works in a project that uses [Wrangler](https://developers.cloudflare.com/workers/wrangler/) and `wrangler.jsonc`. The application code is the same. The differences are below.
 
-```ts
-type Bindings = {
-  MY_BUCKET: R2Bucket
-  USERNAME: string
-  PASSWORD: string
-}
+- `wrangler dev` runs the development server on `http://localhost:8787`, and `wrangler deploy` deploys.
+- Bindings are declared in `wrangler.jsonc`.
+- Variables for local development are in a `.dev.vars` file or a `.env` file.
 
-const app = new Hono<{ Bindings: Bindings }>()
+### Types of the bindings
 
-// Access to environment values
-app.put('/upload/:key', async (c, next) => {
-  const key = c.req.param('key')
-  await c.env.MY_BUCKET.put(key, c.req.body)
-  return c.text(`Put ${key} successfully!`)
-})
+Generate the types from your Wrangler config with the `wrangler types` command. Use the `--env-interface` flag to avoid a naming collision with Hono's built-in `Env` type:
+
+```sh
+wrangler types --env-interface CloudflareBindings
 ```
 
-## Using Variables in Middleware
-
-This is the only case for Module Worker mode.
-If you want to use Variables or Secret Variables in Middleware, for example, "username" or "password" in Basic Authentication Middleware, you need to write like the following.
+This generates a `worker-configuration.d.ts` file with the interface name you specify. Then pass it to Hono:
 
 ```ts
-import { basicAuth } from 'hono/basic-auth'
-
-type Bindings = {
-  USERNAME: string
-  PASSWORD: string
-}
-
-const app = new Hono<{ Bindings: Bindings }>()
-
-//...
-
-app.use('/auth/*', async (c, next) => {
-  const auth = basicAuth({
-    username: c.env.USERNAME,
-    password: c.env.PASSWORD,
-  })
-  return auth(c, next)
-})
+const app = new Hono<{ Bindings: CloudflareBindings }>()
 ```
 
-The same is applied to Bearer Authentication Middleware, JWT Authentication, or others.
+### Serve static files
 
-## Deploy from GitHub Actions
+If you want to serve static files, you can use [the Static Assets feature](https://developers.cloudflare.com/workers/static-assets/) of Cloudflare Workers. Specify the directory for the files in `wrangler.jsonc`:
+
+```jsonc
+"assets": { "directory": "public" }
+```
+
+Then create the `public` directory and place the files there. For instance, `./public/static/hello.txt` will be served as `/static/hello.txt`.
+
+```
+.
+├── package.json
+├── public
+│   ├── favicon.ico
+│   └── static
+│       └── hello.txt
+├── src
+│   └── index.ts
+└── wrangler.jsonc
+```
+
+### Deploy from GitHub Actions
 
 Before deploying code to Cloudflare via CI, you need a Cloudflare token. You can manage it from [User API Tokens](https://dash.cloudflare.com/profile/api-tokens).
 
-If it's a newly created token, select the **Edit Cloudflare Workers** template. If you already have another token, make sure the token has the corresponding permissions. (Note: token permissions are not shared between Cloudflare Pages and Cloudflare Workers).
+If it's a newly created token, select the **Edit Cloudflare Workers** template. If you already have another token, make sure the token has the corresponding permissions.
 
 then go to your GitHub repository settings dashboard: `Settings->Secrets and variables->Actions->Repository secrets`, and add a new secret with the name `CLOUDFLARE_API_TOKEN`.
 
@@ -299,48 +360,11 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 ```
 
-then edit `wrangler.toml`, and add this code after `compatibility_date` line.
+then edit `wrangler.jsonc`, and add this code after the `compatibility_date` line.
 
-```toml
-main = "src/index.ts"
-minify = true
+```jsonc
+"main": "src/index.ts",
+"minify": true
 ```
 
 Everything is ready! Now push the code and enjoy it.
-
-## Load env when local development
-
-To configure the environment variables for local development, create a `.dev.vars` file or a `.env` file in the root directory of the project.
-These files should be formatted using the [dotenv](https://hexdocs.pm/dotenvy/dotenv-file-format.html) syntax. For example:
-
-```
-SECRET_KEY=value
-API_TOKEN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
-```
-
-> For more about this section you can find in the Cloudflare documentation:
-> https://developers.cloudflare.com/workers/wrangler/configuration/#secrets
-
-Then we use the `c.env.*` to get the environment variables in our code.
-
-::: info
-By default, `process.env` is not available in Cloudflare Workers, so it is recommended to get environment variables from `c.env`. If you want to use it, you need to enable [`nodejs_compat_populate_process_env`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-auto-populating-processenv) flag. You can also import `env` from `cloudflare:workers`. For details, please see [How to access `env` on Cloudflare docs](https://developers.cloudflare.com/workers/runtime-apis/bindings/#how-to-access-env)
-:::
-
-```ts
-type Bindings = {
-  SECRET_KEY: string
-}
-
-const app = new Hono<{ Bindings: Bindings }>()
-
-app.get('/env', (c) => {
-  const SECRET_KEY = c.env.SECRET_KEY
-  return c.text(SECRET_KEY)
-})
-```
-
-Before you deploy your project to Cloudflare, remember to set the environment variable/secrets in the Cloudflare Workers project's configuration.
-
-> For more about this section you can find in the Cloudflare documentation:
-> https://developers.cloudflare.com/workers/configuration/environment-variables/#add-environment-variables-via-the-dashboard

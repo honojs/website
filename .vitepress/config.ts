@@ -33,10 +33,6 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         text: 'Cloudflare Workers',
         link: '/docs/getting-started/cloudflare-workers',
       },
-      {
-        text: 'Cloudflare Pages',
-        link: '/docs/getting-started/cloudflare-pages',
-      },
       { text: 'Deno', link: '/docs/getting-started/deno' },
       { text: 'Bun', link: '/docs/getting-started/bun' },
       {
@@ -71,6 +67,10 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         link: '/docs/getting-started/ali-function-compute',
       },
       {
+        text: 'Tencent CloudBase',
+        link: '/docs/getting-started/cloudbase',
+      },
+      {
         text: 'WebAssembly',
         link: '/docs/getting-started/webassembly-wasi',
       },
@@ -97,6 +97,10 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
     text: 'Guides',
     collapsed: true,
     items: [
+      {
+        text: 'Migrating to v5',
+        link: '/docs/guides/migrating-to-v5',
+      },
       { text: 'create-hono', link: '/docs/guides/create-hono' },
       { text: 'Middleware', link: '/docs/guides/middleware' },
       { text: 'Helpers', link: '/docs/guides/helpers' },
@@ -108,6 +112,7 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         text: 'Client Components',
         link: '/docs/guides/jsx-dom',
       },
+      { text: 'Signals', link: '/docs/guides/jsx-signal' },
       { text: 'Testing', link: '/docs/guides/testing' },
       {
         text: 'Validation',
@@ -142,6 +147,7 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
       { text: 'css', link: '/docs/helpers/css' },
       { text: 'Dev', link: '/docs/helpers/dev' },
       { text: 'Factory', link: '/docs/helpers/factory' },
+      { text: 'Handler', link: '/docs/helpers/handler' },
       { text: 'html', link: '/docs/helpers/html' },
       { text: 'JWT', link: '/docs/helpers/jwt' },
       { text: 'Proxy', link: '/docs/helpers/proxy' },
@@ -194,9 +200,14 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
       { text: 'Logger', link: '/docs/middleware/builtin/logger' },
       { text: 'Language', link: '/docs/middleware/builtin/language' },
       {
+        text: 'Method Not Allowed',
+        link: '/docs/middleware/builtin/method-not-allowed',
+      },
+      {
         text: 'Method Override',
         link: '/docs/middleware/builtin/method-override',
       },
+      { text: 'Mount', link: '/docs/middleware/builtin/mount' },
       {
         text: 'Pretty JSON',
         link: '/docs/middleware/builtin/pretty-json',
@@ -222,9 +233,11 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
     ],
   },
   {
-    text: 'LLM',
+    text: 'Coding Agents',
     collapsed: true,
     items: [
+      { text: 'Overview', link: '/docs/agents/' },
+      { text: 'Hono CLI', link: '/docs/agents/cli' },
       {
         text: 'Docs List',
         link: '/llms.txt',
@@ -298,6 +311,10 @@ export const sidebarsExamples = (): DefaultTheme.SidebarItem[] => [
         text: 'Hono Docs Generator',
         link: '/examples/hono-docs',
       },
+      {
+        text: 'InferDI (Dependency Injection)',
+        link: '/examples/inferdi',
+      },
     ],
   },
   {
@@ -358,6 +375,40 @@ export const sidebarsExamples = (): DefaultTheme.SidebarItem[] => [
     ],
   },
 ]
+
+const kawaiiModeScript = `;(() => {
+  const getQueryMode = () =>
+    new URLSearchParams(window.location.search).get('kawaii')
+
+  const getStoredMode = () => {
+    try {
+      return localStorage.getItem('kawaii') === 'true'
+    } catch (err) {
+      return false
+    }
+  }
+
+  const persistQueryMode = (mode) => {
+    try {
+      if (mode === 'true') {
+        localStorage.setItem('kawaii', 'true')
+      } else if (mode === 'false') {
+        localStorage.removeItem('kawaii')
+      }
+    } catch (err) {}
+  }
+
+  const isKawaiiMode = () => {
+    const mode = getQueryMode()
+    persistQueryMode(mode)
+    return mode === 'true' || (mode !== 'false' && getStoredMode())
+  }
+
+  // Toggle the class before paint; the hero swap itself is handled in CSS.
+  try {
+    document.documentElement.classList.toggle('kawaii-mode', isKawaiiMode())
+  } catch (err) {}
+})()`
 
 export default defineConfig({
   lang: 'en-US',
@@ -439,6 +490,7 @@ export default defineConfig({
       { property: 'twitter:card', content: 'summary_large_image' },
     ],
     ['link', { rel: 'shortcut icon', href: '/favicon.ico' }],
+    ['script', {}, kawaiiModeScript],
   ],
   transformHead(context) {
     const relativePath = context.pageData.relativePath
@@ -454,7 +506,10 @@ export default defineConfig({
         },
       ])
     }
-    if (relativePath.startsWith('docs/') || relativePath.startsWith('examples/')) {
+    if (
+      relativePath.startsWith('docs/') ||
+      relativePath.startsWith('examples/')
+    ) {
       head.push([
         'link',
         {
