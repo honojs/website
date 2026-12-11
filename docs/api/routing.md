@@ -210,7 +210,7 @@ By applying this, for example, you can change the routing by `User-Agent` header
 
 Understanding how Hono matches routes is crucial, especially when dealing with overlapping paths like static segments and parameters. **Handlers and middleware are matched in the order they are registered.** The first route definition that matches the incoming request path will be used, and the process stops there (unless `next()` is called in middleware).
 
-This means the order of your route definitions matters significantly. Specific static routes should usually be defined *before* more general parameterized routes that could potentially match the same path.
+This means the order of your route definitions matters significantly. Specific static routes should usually be defined _before_ more general parameterized routes that could potentially match the same path.
 
 Consider this example:
 
@@ -264,7 +264,7 @@ GET /foo ---> `common`
 
 **Middleware and Fallbacks:**
 
-*   If you have middleware that should run for specific routes or all routes below it, register it *before* those routes:
+- If you have middleware that should run for specific routes or all routes below it, register it _before_ those routes:
 
 ```ts twoslash
 import { Hono } from 'hono'
@@ -275,7 +275,7 @@ app.use(logger()) // Logger runs for all subsequent routes
 app.get('/foo', (c) => c.text('foo'))
 ```
 
-*   If you want to define a "_fallback_" handler for requests that don't match any specific routes above it, register it *last* (often using a wildcard):
+- If you want to define a "_fallback_" handler for requests that don't match any specific routes above it, register it _last_ (often using a wildcard):
 
 ```ts twoslash
 import { Hono } from 'hono'
@@ -328,4 +328,4 @@ export default app
 GET /two/three/hi ---> 404 Not Found
 ```
 
-This happens because when `app.route('/two', two)` is called, the routes from `two` (which are none at that moment) are copied into `app`'s routing table under the `/two` prefix. Later, when `two.route('/three', three)` is called, it modifies the `two` instance, but `app`'s routing table is not updated retroactively. Ensure parent routes are defined *after* their children have been fully configured.
+This happens because when `app.route('/two', two)` is called, the routes from `two` (which are none at that moment) are copied into `app`'s routing table under the `/two` prefix. Later, when `two.route('/three', three)` is called, it modifies the `two` instance, but `app`'s routing table is not updated retroactively. Ensure parent routes are defined _after_ their children have been fully configured.
