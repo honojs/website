@@ -111,8 +111,6 @@ const res = await client.hello.$get({
 })
 ```
 
-If you use Node.js with TypeScript's `NodeNext` module resolution and ESM, relative imports require the emitted file extension; for example, use `import type { AppType } from './server.js'` instead of `./server`.
-
 The `Response` is compatible with the fetch API, but the data that can be retrieved with `json()` has a type.
 
 ![](/images/sc04.gif)
