@@ -86,9 +86,7 @@ const app = new Hono()
 app.get('/post/:date{[0-9]+}/:title{[a-z]+}', async (c) => {
   const { date, title } = c.req.param()
   //       ^?
-  // e.g. /post/2025/my-post -> date = "2025", title = "my-post" (if [a-z-]+)
-  // Note: for "my-post", the regex should be `[a-z-]+`
-  // For the original `[a-z]+`: /post/2025/mypost -> date = "2025", title = "mypost"
+  // e.g. /post/2025/mypost -> date = "2025", title = "mypost"
   // ...
 })
 ```
@@ -99,17 +97,8 @@ app.get('/post/:date{[0-9]+}/:title{[a-z]+}', async (c) => {
 import { Hono } from 'hono'
 const app = new Hono()
 // ---cut---
-// Example: :filename must end with .png and have a non-empty name part.
-// The regex `.+\\.png$` ensures this:
-//   - `.+` matches one or more leading characters (the filename base).
-//   - `\\.png$` matches the literal ".png" string at the end of the segment.
-//
-// This means paths like /file/dog.png will match, making filename "data.png".
-// Paths like /file/.png (empty name part) or /file/data.png.txt (wrong suffix) will not match.
-app.get('/post/:filename{.+\\.png$}', async (c) => {
-  const { filename } = c.req.param()
-  //        ^?
-  // ...
+app.get('/posts/:filename{.+\\.png}', async (c) => {
+  //...
 })
 ```
 
