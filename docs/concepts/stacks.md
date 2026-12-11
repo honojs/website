@@ -168,6 +168,8 @@ export default app
 ```
 
 The client with React and React Query.
+The RPC client returns a fetch-compatible response, so an unsuccessful HTTP status does not reject the promise.
+Check `res.ok` and throw in the mutation function so React Query calls `onError` instead of `onSuccess`.
 
 ```tsx
 // src/App.tsx
@@ -211,6 +213,9 @@ const Todos = () => {
       const res = await $post({
         form: todo,
       })
+      if (!res.ok) {
+        throw new Error(`Failed to create todo: ${res.status}`)
+      }
       return await res.json()
     },
     onSuccess: async () => {
