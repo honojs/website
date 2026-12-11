@@ -97,8 +97,10 @@ app.get('/post/:date{[0-9]+}/:title{[a-z]+}', async (c) => {
 import { Hono } from 'hono'
 const app = new Hono()
 // ---cut---
-app.get('/posts/:filename{.+\\.png}', async (c) => {
-  //...
+app.get('/file/:filename{.+\\.png$}', async (c) => {
+  const { filename } = c.req.param()
+  // e.g. /file/foo/bar.png -> filename = "foo/bar.png"
+  // ...
 })
 ```
 
