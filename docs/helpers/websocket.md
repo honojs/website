@@ -175,7 +175,7 @@ app.get('/', (c) => {
 const ws = app.get(
   '/ws',
   upgradeWebSocket((c) => {
-    let intervalId
+    let intervalId: ReturnType<typeof setInterval> | undefined
     return {
       onOpen(_event, ws) {
         intervalId = setInterval(() => {
@@ -183,7 +183,9 @@ const ws = app.get(
         }, 200)
       },
       onClose() {
-        clearInterval(intervalId)
+        if (intervalId !== undefined) {
+          clearInterval(intervalId)
+        }
       },
     }
   })
