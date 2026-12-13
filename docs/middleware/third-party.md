@@ -104,6 +104,7 @@ Most of this middleware leverages external libraries.
 - [idempot-js](https://js.idempot.dev) - spec-compliant middleware, supporting multiple storage backends (redis, postgres, mysql, sqlite)
 - [jsonv-ts (Validator, OpenAPI, MCP)](https://github.com/dswbx/jsonv-ts)
 - [MCP](https://github.com/honojs/middleware/tree/main/packages/mcp)
+- [Nodecode (Cyber v1 & Decide v1 AI middleware + SSE proxy)](https://nodecode.ai/docs/cyber) ([GitHub](https://github.com/nodecode-ai/hono-nodecode))
 - [Paymos (Crypto payment webhooks & API client)](https://paymos.io/docs/webhooks) ([GitHub](https://github.com/Paymos-labs/hono-paymos))
 - [RONIN (Database)](https://github.com/ronin-co/hono-client)
 - [Session](https://github.com/honojs/middleware/tree/main/packages/session)
