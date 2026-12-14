@@ -161,6 +161,40 @@ type ResponseType200 = InferResponseType<
 >
 ```
 
+### Multiple typed results with the same status
+
+When an endpoint returns different JSON shapes with the same HTTP status code (such as `200`), include a literal discriminant field (for example, `kind`) so the client can narrow the response type after checking `res.ok`:
+
+```ts
+// server.ts
+const app = new Hono().get('/media/:id', (c) => {
+  const media = fixtures.get(c.req.param('id'))
+  if (!media) {
+    return c.json({ kind: 'missing' as const }, 404)
+  }
+  if (!media.thumbnailKey) {
+    return c.json({ kind: 'metadata_only' as const, durationSeconds: media.durationSeconds }, 200)
+  }
+  return c.json(
+    { kind: 'preview' as const, durationSeconds: media.durationSeconds, thumbnailKey: media.thumbnailKey },
+    200
+  )
+})
+```
+
+```ts
+// client.ts
+const res = await client.media[':id'].$get({ param: { id: 'full' } })
+if (res.ok) {
+  const body = await res.json()
+  if (body.kind === 'preview') {
+    console.log(body.thumbnailKey, body.durationSeconds)
+  } else {
+    console.log(body.kind, body.durationSeconds)
+  }
+}
+```
+
 ## Global Response
 
 Hono RPC client doesn't automatically infer response types from global error handlers like `app.onError()` or global middleware. You can use the `ApplyGlobalResponse` type helper to merge global error response types into all routes.
