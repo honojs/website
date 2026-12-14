@@ -54,6 +54,7 @@ Most of this middleware leverages external libraries.
 - [Auditstream (Database audit trail context)](https://auditstream.dev/docs/typescript/http/) ([GitHub](https://github.com/auditstream/auditstream-js))
 - [FlareLog (Error tracking & logging)](https://docs.flarelog.dev/frameworks/hono)
 - [Highlight.io](https://www.highlight.io/docs/getting-started/backend-sdk/js/hono)
+- [LogBrew (Error monitoring & tracing)](https://docs.logbrew.co/guides/hono) ([GitHub](https://github.com/LogBrewCo/sdk/tree/main/js/logbrew-hono))
 - [LogTape (Logging)](https://logtape.org/manual/integrations#hono)
 - [OpenTelemetry](https://github.com/honojs/middleware/tree/main/packages/otel)
 - [Prometheus Metrics](https://github.com/honojs/middleware/tree/main/packages/prometheus)
