@@ -511,9 +511,8 @@ console.log(url.pathname) // `/api/posts/123`
 You can pass the base URL as the second type parameter to `hc` to get more precise URL types:
 
 ```ts
-const client = hc<typeof route, 'http://localhost:8787'>(
-  'http://localhost:8787/'
-)
+const baseUrl = 'http://localhost:8787/'
+const client = hc<typeof route, typeof baseUrl>(baseUrl)
 
 const url = client.api.posts.$url()
 // url is TypedURL with precise type information
@@ -533,15 +532,15 @@ const route = app
 
 const client = hc<typeof route>('http://localhost:8787/')
 
-let path = client.api.posts.$path()
-console.log(path) // `/api/posts`
+const postsPath = client.api.posts.$path()
+console.log(postsPath) // `/api/posts`
 
-path = client.api.posts[':id'].$path({
+const postPath = client.api.posts[':id'].$path({
   param: {
     id: '123',
   },
 })
-console.log(path) // `/api/posts/123`
+console.log(postPath) // `/api/posts/123`
 ```
 
 You can also pass query parameters:
