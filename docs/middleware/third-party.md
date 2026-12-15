@@ -44,6 +44,7 @@ Most of this middleware leverages external libraries.
 
 ### Development
 
+- [apiprofiler (Per-request profiler: SQL, N+1 detection, timeline)](https://github.com/jul6art/apiprofiler/tree/master/packages/hono)
 - [ESLint Config](https://github.com/honojs/middleware/tree/main/packages/eslint-config)
 - [hono-testkit](https://github.com/md-sagban/hono-testkit)
 - [SSG Plugin Essential](https://github.com/honojs/middleware/tree/main/packages/ssg-plugins-essential)
