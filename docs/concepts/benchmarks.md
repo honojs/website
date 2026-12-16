@@ -133,7 +133,7 @@ The following screenshots show the results on Bun.
 **Hono is the fastest**, compared to other routers for Cloudflare Workers.
 
 - Machine: Apple MacBook Pro, 32 GiB, M1 Pro
-- Scripts: [benchmarks/handle-event](https://github.com/honojs/hono/tree/main/benchmarks/handle-event)
+- Scripts: [benchmarks/handle-event](https://github.com/honojs/hono/tree/29a3f73fd5ebab6c96c08e0607e801efa99bb954/benchmarks/handle-event)
 
 ```
 Hono x 402,820 ops/sec ±4.78% (80 runs sampled)
@@ -149,7 +149,7 @@ Fastest is Hono
 **Hono is the fastest**, compared to other frameworks for Deno.
 
 - Machine: Apple MacBook Pro, 32 GiB, M1 Pro, Deno v1.22.0
-- Scripts: [benchmarks/deno](https://github.com/honojs/hono/tree/main/benchmarks/deno)
+- Scripts: [benchmarks/deno](https://github.com/honojs/hono/tree/29a3f73fd5ebab6c96c08e0607e801efa99bb954/benchmarks/deno)
 - Method: `bombardier --fasthttp -d 10s -c 100 'http://localhost:8000/user/lookup/username/foo'`
 
 | Framework |   Version    |                  Results |
