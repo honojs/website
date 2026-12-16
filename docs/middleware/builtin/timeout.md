@@ -86,6 +86,7 @@ app.get('/sse', async (c) => {
   return streamSSE(c, async (stream) => {
     timer = setTimeout(() => {
       console.log('Stream timeout reached, closing stream')
+      running = false
       stream.close()
     }, 3000) as unknown as number
 
