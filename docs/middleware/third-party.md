@@ -78,8 +78,7 @@ Most of this middleware leverages external libraries.
 ### UI / Renderer
 
 - [Asyntai AI Chatbot](https://asyntai.com/documentation/integrations/hono/)
-- [Qwik City](https://github.com/honojs/middleware/tree/main/packages/qwik-city)
-- [React Compatibility](https://github.com/honojs/middleware/tree/main/packages/react-compat)
+react-compat)
 - [React Renderer](https://github.com/honojs/middleware/tree/main/packages/react-renderer)
 
 ### Queue / Job Processing
@@ -105,8 +104,7 @@ Most of this middleware leverages external libraries.
 - [jsonv-ts (Validator, OpenAPI, MCP)](https://github.com/dswbx/jsonv-ts)
 - [MCP](https://github.com/honojs/middleware/tree/main/packages/mcp)
 - [Paymos (Crypto payment webhooks & API client)](https://paymos.io/docs/webhooks) ([GitHub](https://github.com/Paymos-labs/hono-paymos))
-- [RONIN (Database)](https://github.com/ronin-co/hono-client)
-- [Session](https://github.com/honojs/middleware/tree/main/packages/session)
+ckages/session)
 - [StitchAPI (Typed, resilient API calls + SSE)](https://github.com/rejifald/StitchAPI/tree/main/packages/hono)
 - [tsyringe](https://github.com/honojs/middleware/tree/main/packages/tsyringe)
 - [User Agent based Blocker](https://github.com/honojs/middleware/tree/main/packages/ua-blocker)
