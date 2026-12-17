@@ -33,15 +33,9 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         text: 'Cloudflare Workers',
         link: '/docs/getting-started/cloudflare-workers',
       },
-      { text: 'Deno', link: '/docs/getting-started/deno' },
+      { text: 'Node.js', link: '/docs/getting-started/nodejs' },
       { text: 'Bun', link: '/docs/getting-started/bun' },
-      {
-        text: 'Fastly Compute',
-        link: '/docs/getting-started/fastly',
-      },
-      { text: 'Vercel', link: '/docs/getting-started/vercel' },
-      { text: 'Next.js', link: '/docs/getting-started/nextjs' },
-      { text: 'Netlify', link: '/docs/getting-started/netlify' },
+      { text: 'Deno', link: '/docs/getting-started/deno' },
       {
         text: 'AWS Lambda',
         link: '/docs/getting-started/aws-lambda',
@@ -51,16 +45,27 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         link: '/docs/getting-started/lambda-edge',
       },
       {
-        text: 'Azure Functions',
-        link: '/docs/getting-started/azure-functions',
+        text: 'Fastly Compute',
+        link: '/docs/getting-started/fastly',
       },
+      { text: 'Vercel', link: '/docs/getting-started/vercel' },
+      { text: 'Next.js', link: '/docs/getting-started/nextjs' },
+      { text: 'Netlify', link: '/docs/getting-started/netlify' },
       {
         text: 'Google Cloud Run',
         link: '/docs/getting-started/google-cloud-run',
       },
       {
+        text: 'Azure Functions',
+        link: '/docs/getting-started/azure-functions',
+      },
+      {
         text: 'Supabase Functions',
         link: '/docs/getting-started/supabase-functions',
+      },
+      {
+        text: 'Prisma Compute',
+        link: '/docs/getting-started/prisma-compute',
       },
       {
         text: 'Ali Function Compute',
@@ -71,10 +76,6 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         link: '/docs/getting-started/cloudbase',
       },
       {
-        text: 'Prisma Compute',
-        link: '/docs/getting-started/prisma-compute',
-      },
-      {
         text: 'WebAssembly',
         link: '/docs/getting-started/webassembly-wasi',
       },
@@ -82,7 +83,6 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         text: 'Service Worker',
         link: '/docs/getting-started/service-worker',
       },
-      { text: 'Node.js', link: '/docs/getting-started/nodejs' },
     ],
   },
   {
