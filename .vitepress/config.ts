@@ -37,8 +37,12 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
       { text: 'Bun', link: '/docs/getting-started/bun' },
       { text: 'Deno', link: '/docs/getting-started/deno' },
       {
-        text: 'AWS Lambda',
+        text: 'AWS Lambda Event Functions',
         link: '/docs/getting-started/aws-lambda',
+      },
+      {
+        text: 'AWS Lambda Web Functions',
+        link: '/docs/getting-started/aws-lambda-web-functions',
       },
       {
         text: 'Lambda@Edge',
