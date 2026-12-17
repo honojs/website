@@ -173,10 +173,20 @@ const app = new Hono().get('/media/:id', (c) => {
     return c.json({ kind: 'missing' as const }, 404)
   }
   if (!media.thumbnailKey) {
-    return c.json({ kind: 'metadata_only' as const, durationSeconds: media.durationSeconds }, 200)
+    return c.json(
+      {
+        kind: 'metadata_only' as const,
+        durationSeconds: media.durationSeconds,
+      },
+      200
+    )
   }
   return c.json(
-    { kind: 'preview' as const, durationSeconds: media.durationSeconds, thumbnailKey: media.thumbnailKey },
+    {
+      kind: 'preview' as const,
+      durationSeconds: media.durationSeconds,
+      thumbnailKey: media.thumbnailKey,
+    },
     200
   )
 })
