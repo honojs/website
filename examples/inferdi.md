@@ -9,11 +9,6 @@ The [`@inferdi/hono`](https://www.npmjs.com/package/@inferdi/hono) middleware
 creates a scope for each request and exposes it as `c.var.di`. By default,
 it disposes the scope when downstream middleware finishes.
 
-Creating a scope adds little overhead to each request. In
-[InferDI's benchmarks](https://inferdi.com/guide/performance), the production
-build created scopes in less than half the time of the next fastest
-DI container tested.
-
 ## Installation
 
 ```bash
