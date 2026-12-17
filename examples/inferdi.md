@@ -55,7 +55,11 @@ const config = {
 export const root = new Container()
   .registerValue('config', config)
   .declareScopeInputs<{ request: RequestContext }>()
-  .registerAsyncFactory('db', (config) => connectDatabase(config.dsn), ['config'])
+  .registerAsyncFactory(
+    'db',
+    (config) => connectDatabase(config.dsn),
+    ['config']
+  )
   .registerClass('users', UserService, ['db', 'request'], 'scoped')
 ```
 
@@ -183,15 +187,15 @@ setting the variable. It accepts `undefined` or a value with a callable
 
 `inferdiHono` accepts these options:
 
-| Option           | Default              | Description                                                                     |
-| ---------------- | -------------------- | ------------------------------------------------------------------------------- |
-| `container`      | Required             | Root container. The middleware never disposes it.                               |
-| `key`            | `'di'`               | Context variable used by `c.var[key]` and `c.get(key)`.                         |
-| `createScope`    | `root.createScope()` | Receives the root and upstream context. May return a Promise.                   |
-| `setupScope`     | None                 | Runs after the scope is set on the context, before handlers. May be async.      |
-| `disposeScope`   | `scope.dispose()`    | Overrides request-scope disposal. May be async.                                 |
-| `autoDispose`    | `true`               | A boolean or a function of the context that returns a boolean or Promise.       |
-| `onDisposeError` | `console.error`      | Receives the cleanup error and context. May be async.                           |
+| Option           | Default              | Description                                                                |
+| ---------------- | -------------------- | -------------------------------------------------------------------------- |
+| `container`      | Required             | Root container. The middleware never disposes it.                          |
+| `key`            | `'di'`               | Context variable used by `c.var[key]` and `c.get(key)`.                    |
+| `createScope`    | `root.createScope()` | Receives the root and upstream context. May return a Promise.              |
+| `setupScope`     | None                 | Runs after the scope is set on the context, before handlers. May be async. |
+| `disposeScope`   | `scope.dispose()`    | Overrides request-scope disposal. May be async.                            |
+| `autoDispose`    | `true`               | A boolean or a function of the context that returns a boolean or Promise.  |
+| `onDisposeError` | `console.error`      | Receives the cleanup error and context. May be async.                      |
 
 To handle cleanup yourself after `next()`, set `autoDispose` to `false`
 or return `false` from its predicate.
