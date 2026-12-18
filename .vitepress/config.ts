@@ -55,6 +55,7 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         text: 'Google Cloud Run',
         link: '/docs/getting-started/google-cloud-run',
       },
+      { text: 'Fly.io', link: '/docs/getting-started/flyio' },
       {
         text: 'Azure Functions',
         link: '/docs/getting-started/azure-functions',
