@@ -76,13 +76,18 @@ app.get('/api/animal/:type?', (c) => c.text('Animal!'))
 
 ## Regexp
 
+You can apply a Regular Expression to a path parameter. The syntax is `/:paramName{regexp}`.
+
 ```ts twoslash
 import { Hono } from 'hono'
 const app = new Hono()
 // ---cut---
+// Example: :date must be a sequence of digits ([0-9]+),
+// and :title must be a sequence of lowercase letters ([a-z]+).
 app.get('/post/:date{[0-9]+}/:title{[a-z]+}', async (c) => {
   const { date, title } = c.req.param()
   //       ^?
+  // e.g. /post/2025/mypost -> date = "2025", title = "mypost"
   // ...
 })
 ```
@@ -93,8 +98,10 @@ app.get('/post/:date{[0-9]+}/:title{[a-z]+}', async (c) => {
 import { Hono } from 'hono'
 const app = new Hono()
 // ---cut---
-app.get('/posts/:filename{.+\\.png}', async (c) => {
-  //...
+app.get('/file/:filename{.+\\.png$}', async (c) => {
+  const { filename } = c.req.param()
+  // e.g. /file/foo/bar.png -> filename = "foo/bar.png"
+  // ...
 })
 ```
 
