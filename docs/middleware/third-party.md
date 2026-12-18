@@ -31,6 +31,7 @@ Most of this middleware leverages external libraries.
 - [Typia Validator](https://github.com/honojs/middleware/tree/main/packages/typia-validator)
 - [unknownutil Validator](https://github.com/ryoppippi/hono-unknownutil-validator)
 - [Valibot Validator](https://github.com/honojs/middleware/tree/main/packages/valibot-validator)
+- [VeerSwap Address Validator](https://github.com/naonao7k7k-cloud/hono-veerswap-address-validator)
 - [Zod Validator](https://github.com/honojs/middleware/tree/main/packages/zod-validator)
 
 ### OpenAPI
