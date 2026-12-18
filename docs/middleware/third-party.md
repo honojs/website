@@ -37,11 +37,11 @@ Most of this middleware leverages external libraries.
 
 - [Zod OpenAPI](https://github.com/honojs/middleware/tree/main/packages/zod-openapi)
 - [Scalar](https://github.com/scalar/scalar/tree/main/integrations/hono)
-- [RapiDoc](https://github.com/rapi-doc/RapiDoc/tree/master/packages/rapidoc-hono)
 - [Swagger UI](https://github.com/honojs/middleware/tree/main/packages/swagger-ui)
 - [Swagger Editor](https://github.com/honojs/middleware/tree/main/packages/swagger-editor)
 - [Hono OpenAPI](https://github.com/rhinobase/hono-openapi)
 - [hono-zod-openapi](https://github.com/paolostyle/hono-zod-openapi)
+- [RapiDoc](https://github.com/rapi-doc/RapiDoc/tree/master/packages/rapidoc-hono)
 
 ### Development
 
