@@ -110,4 +110,5 @@ Most of this middleware leverages external libraries.
 - [Session](https://github.com/honojs/middleware/tree/main/packages/session)
 - [StitchAPI (Typed, resilient API calls + SSE)](https://github.com/rejifald/StitchAPI/tree/main/packages/hono)
 - [tsyringe](https://github.com/honojs/middleware/tree/main/packages/tsyringe)
+- [UniRate (Currency exchange rates & conversion)](https://unirateapi.com) ([GitHub](https://github.com/UniRate-API/hono-unirate))
 - [User Agent based Blocker](https://github.com/honojs/middleware/tree/main/packages/ua-blocker)
