@@ -106,6 +106,7 @@ Most of this middleware leverages external libraries.
 - [idempot-js](https://js.idempot.dev) - spec-compliant middleware, supporting multiple storage backends (redis, postgres, mysql, sqlite)
 - [jsonv-ts (Validator, OpenAPI, MCP)](https://github.com/dswbx/jsonv-ts)
 - [MCP](https://github.com/honojs/middleware/tree/main/packages/mcp)
+- [OpenReceive (Bitcoin Lightning payments into your own wallet)](https://openreceive.org/integrations/hono) ([GitHub](https://github.com/OpenReceive/openreceive/tree/master/packages/js/hono))
 - [Paymos (Crypto payment webhooks & API client)](https://paymos.io/docs/webhooks) ([GitHub](https://github.com/Paymos-labs/hono-paymos))
 - [Session](https://github.com/honojs/middleware/tree/main/packages/session)
 - [StitchAPI (Typed, resilient API calls + SSE)](https://github.com/rejifald/StitchAPI/tree/main/packages/hono)
