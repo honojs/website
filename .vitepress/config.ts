@@ -362,6 +362,10 @@ export const sidebarsExamples = (): DefaultTheme.SidebarItem[] => [
         link: '/examples/drizzle',
       },
       {
+        text: 'Reylo on Cloudflare',
+        link: '/examples/reylo',
+      },
+      {
         text: 'Better Auth',
         link: '/examples/better-auth',
       },
