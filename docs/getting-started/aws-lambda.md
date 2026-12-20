@@ -1,4 +1,4 @@
-# AWS Lambda Event Functions (formerly _Lambda functions_)
+# AWS Lambda Event Functions
 
 AWS Lambda is a serverless platform by Amazon Web Services.
 You can run your code in response to events and automatically manages the underlying compute resources for you.

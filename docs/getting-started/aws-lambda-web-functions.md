@@ -12,7 +12,7 @@ AWS has renamed the original Lambda functions to "Event Functions". If you want 
 
 Your server must listen on the host and port in the `AWS_LAMBDA_HTTP_ENDPOINT` environment variable. Its value has the format `host:port`.
 
-```js
+```ts
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 
