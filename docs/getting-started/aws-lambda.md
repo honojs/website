@@ -1,9 +1,18 @@
-# AWS Lambda
+# AWS Lambda Event Functions
 
 AWS Lambda is a serverless platform by Amazon Web Services.
 You can run your code in response to events and automatically manages the underlying compute resources for you.
 
 Hono works on AWS Lambda with the Node.js 18+ environment.
+
+::: tip AWS Lambda now has two function types:
+
+- **[Event Functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html)** are the original Lambda functions, which AWS renamed when Web Functions were introduced. This guide covers Event Functions with the `@hono/aws-lambda` adapter.
+- **[Web Functions](https://docs.aws.amazon.com/lambda/latest/dg/web-functions.html)** run a standard HTTP server. See [AWS Lambda Web Functions](/docs/getting-started/aws-lambda-web-functions).
+
+AWS recommends Web Functions for workloads that receive and respond to HTTP traffic directly, such as web apps and APIs. Event Functions can still be used to serve HTTP requests, and there's no need to migrate.
+There are more changes to be aware of (e.g. concurrency, billing, endpoints) so make sure to read the AWS docs.
+:::
 
 ## 1. Setup
 
