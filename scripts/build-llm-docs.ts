@@ -24,7 +24,9 @@ function capitalizeDelimiter(str: string) {
 async function generateLLMDocs() {
   const outputListFile = path.resolve('public/llms.txt')
 
-  const optionalFiles = (await Array.fromAsync(glob('**/*.md', { cwd: docsDir }))).sort()
+  const optionalFiles = (
+    await Array.fromAsync(glob('**/*.md', { cwd: docsDir }))
+  ).sort()
 
   const optionals: string[] = []
 
@@ -59,7 +61,9 @@ async function generateLLMDocs() {
   console.log(`< Output '${outputListFile}' `)
 
   const outputFullFile = path.resolve('public/llms-full.txt')
-  const files = (await Array.fromAsync(glob('**/*.md', { cwd: docsDir }))).sort()
+  const files = (
+    await Array.fromAsync(glob('**/*.md', { cwd: docsDir }))
+  ).sort()
 
   const fullContent = await generateContent(
     files,
