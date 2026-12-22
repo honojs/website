@@ -12,7 +12,7 @@ The following libraries make it possible.
 
 - Hono - API Server
 - [Zod](https://zod.dev) - Validator
-- [Zod Validator Middleware](https://github.com/honojs/middleware/tree/main/packages/zod-validator)
+- [Standard Schema Validator Middleware](https://github.com/honojs/middleware/tree/main/packages/standard-validator)
 - `hc` - HTTP Client
 
 We can call the set of these components the **Hono Stack**.
@@ -41,12 +41,12 @@ Validate with Zod to receive the value of the query parameter.
 ![](/images/sc01.gif)
 
 ```ts
-import { zValidator } from '@hono/zod-validator'
+import { sValidator } from '@hono/standard-validator'
 import * as z from 'zod'
 
 app.get(
   '/hello',
-  zValidator(
+  sValidator(
     'query',
     z.object({
       name: z.string(),
@@ -74,7 +74,7 @@ For the RPC to infer routes correctly, all included methods must be chained, and
 ```ts{1,17}
 const route = app.get(
   '/hello',
-  zValidator(
+  sValidator(
     'query',
     z.object({
       name: z.string(),
@@ -116,8 +116,10 @@ The `Response` is compatible with the fetch API, but the data that can be retrie
 ![](/images/sc04.gif)
 
 ```ts
-const data = await res.json()
-console.log(`${data.message}`)
+if (res.ok) {
+  const data = await res.json()
+  console.log(`${data.message}`)
+}
 ```
 
 Sharing API specifications means that you can be aware of server-side changes.
@@ -134,7 +136,7 @@ The API server.
 // src/index.ts
 import { Hono } from 'hono'
 import * as z from 'zod'
-import { zValidator } from '@hono/zod-validator'
+import { sValidator } from '@hono/standard-validator'
 
 const schema = z.object({
   id: z.string(),
@@ -146,7 +148,7 @@ type Todo = z.infer<typeof schema>
 const todos: Todo[] = []
 
 const api = new Hono()
-  .post('/todo', zValidator('form', schema), (c) => {
+  .post('/todo', sValidator('form', schema), (c) => {
     const todo = c.req.valid('form')
     todos.push(todo)
     return c.json({
