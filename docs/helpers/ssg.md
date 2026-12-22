@@ -298,10 +298,16 @@ The `redirectPlugin` will generate an HTML file at `/old.html` with a meta refre
 Plugins can use the following hooks to customize the `toSSG` process:
 
 ```ts
-export type BeforeRequestHook = (req: Request) => Request | false
-export type AfterResponseHook = (res: Response) => Response | false
+export type BeforeRequestHook = (
+  req: Request
+) => Request | false | Promise<Request | false>
+export type AfterResponseHook = (
+  res: Response
+) => Response | false | Promise<Response | false>
 export type AfterGenerateHook = (
-  result: ToSSGResult
+  result: ToSSGResult,
+  fsModule: FileSystemModule,
+  options?: ToSSGOptions
 ) => void | Promise<void>
 ```
 
