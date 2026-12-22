@@ -11,12 +11,12 @@ By accepting `AppType` as a generic parameter, the Hono Client can infer both th
 
 ## Server
 
-All you need to do on the server side is to write a validator and create a variable `route`. The following example uses [Zod Validator](https://github.com/honojs/middleware/tree/main/packages/zod-validator).
+All you need to do on the server side is to write a validator and create a variable `route`. The following example uses [Standard Schema Validator](https://github.com/honojs/middleware/tree/main/packages/standard-validator).
 
 ```ts{1}
 const route = app.post(
   '/posts',
-  zValidator(
+  sValidator(
     'form',
     z.object({
       title: z.string(),
@@ -108,7 +108,7 @@ If you explicitly specify the status code, such as `200` or `404`, in `c.json()`
 // server.ts
 const app = new Hono().get(
   '/posts',
-  zValidator(
+  sValidator(
     'query',
     z.object({
       id: z.string(),
@@ -151,7 +151,7 @@ if (res.ok) {
   console.log(data.post)
 }
 
-// { post: Post } | { error: string }
+// { post: Post } | { error: string } | the 400 response from sValidator
 type ResponseType = InferResponseType<typeof client.posts.$get>
 
 // { post: Post }
@@ -216,7 +216,7 @@ If you want to use a client, you should not use `c.notFound()` for the Not Found
 // server.ts
 export const routes = new Hono().get(
   '/posts',
-  zValidator(
+  sValidator(
     'query',
     z.object({
       id: z.string(),
@@ -253,7 +253,7 @@ Please use `c.json()` and specify the status code for the Not Found Response.
 ```ts
 export const routes = new Hono().get(
   '/posts',
-  zValidator(
+  sValidator(
     'query',
     z.object({
       id: z.string(),
@@ -306,7 +306,7 @@ You can also handle routes that include path parameters or query values.
 ```ts
 const route = app.get(
   '/posts/:id',
-  zValidator(
+  sValidator(
     'query',
     z.object({
       page: z.coerce.number().optional(), // coerce to convert to number
@@ -344,7 +344,7 @@ Handle routes with multiple parameters.
 ```ts
 const route = app.get(
   '/posts/:postId/:authorId',
-  zValidator(
+  sValidator(
     'query',
     z.object({
       page: z.string().optional(),
@@ -389,7 +389,7 @@ const res = await client.posts[':id'].$get({
 // server.ts
 const route = app.get(
   '/posts/:id{.+}',
-  zValidator(
+  sValidator(
     'param',
     z.object({
       id: z.string(),
@@ -574,7 +574,7 @@ const res = await client.user.picture.$put({
 // server
 const route = app.put(
   '/user/picture',
-  zValidator(
+  sValidator(
     'form',
     z.object({
       file: z.instanceof(File),
