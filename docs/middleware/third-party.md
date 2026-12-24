@@ -18,6 +18,7 @@ Most of this middleware leverages external libraries.
 - [Stytch Auth](https://github.com/honojs/middleware/tree/main/packages/stytch-auth)
 - [Shopify Auth](https://github.com/besart-k/hono-shopify-auth)
 - [Workload Authorization Grant (WAG)](https://github.com/agentregistrar/hono-wag)
+- [Udibo OAuth2](https://www.udibo.com/docs/oauth2/typescript)
 
 ### Validators
 
