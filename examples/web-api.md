@@ -7,7 +7,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { basicAuth } from 'hono/basic-auth'
 import { prettyJSON } from 'hono/pretty-json'
-import { getPosts, getPost, createPost, Post } from './model'
+import { getPosts, getPost, createPost, type Post } from './model'
 
 const app = new Hono()
 app.get('/', (c) => c.text('Pretty Blog API'))
