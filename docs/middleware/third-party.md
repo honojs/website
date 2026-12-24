@@ -85,6 +85,7 @@ Most of this middleware leverages external libraries.
 - [Asyntai AI Chatbot](https://asyntai.com/documentation/integrations/hono/)
 - [React Compatibility](https://github.com/honojs/middleware/tree/main/packages/react-compat)
 - [React Renderer](https://github.com/honojs/middleware/tree/main/packages/react-renderer)
+- [hono-plandalf (Buy buttons and inline checkouts for JSX and HTML)](https://plandalf.com/docs/frameworks/hono) ([GitHub](https://github.com/plandalf/hono-plandalf))
 
 ### Queue / Job Processing
 
