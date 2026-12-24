@@ -75,9 +75,6 @@ Most of this middleware leverages external libraries.
 - [chanx-js (Typed WebSockets with AsyncAPI docs)](https://js.chanx.dev/server/integrations/hono)
 - [InertiaJS](https://github.com/dogbyte-labs/hono-inertiajs)
 
-### Transpiler
-
-
 ### UI / Renderer
 
 - [Asyntai AI Chatbot](https://asyntai.com/documentation/integrations/hono/)
