@@ -77,8 +77,6 @@ Most of this middleware leverages external libraries.
 
 ### Transpiler
 
-- [Bun Transpiler](https://github.com/honojs/middleware/tree/main/packages/bun-transpiler)
-- [esbuild Transpiler](https://github.com/honojs/middleware/tree/main/packages/esbuild-transpiler)
 
 ### UI / Renderer
 
@@ -96,7 +94,6 @@ Most of this middleware leverages external libraries.
 
 ### Utilities
 
-- [Bun Compress](https://github.com/honojs/middleware/tree/main/packages/bun-compress)
 - [Event Emitter](https://github.com/honojs/middleware/tree/main/packages/event-emitter)
 - [Geo](https://github.com/ktkongtong/hono-geo-middleware/tree/main/packages/middleware)
 - [Guard Core (IP filtering, rate limiting, attack detection)](https://github.com/Guard-Core/guard-core-ts/tree/master/packages/hono)
