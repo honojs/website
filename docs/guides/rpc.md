@@ -47,10 +47,10 @@ export type AppType = typeof route
 
 ## Client
 
-On the Client side, import `hc` and `AppType` first.
+On the client side, import `hc` and `AppType` first. This example assumes the server code is in `server.ts`. With TypeScript's `NodeNext` module resolution, the import uses `.js` to refer to that source file.
 
 ```ts
-import type { AppType } from '.'
+import type { AppType } from './server.js'
 import { hc } from 'hono/client'
 ```
 
