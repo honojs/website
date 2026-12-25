@@ -36,8 +36,8 @@ Pass the `getConninfo` from the [ConnInfo helper](/docs/helpers/conninfo) approp
 ```ts
 import { getConnInfo } from '@hono/deno'
 import { ipRestriction } from 'hono/ip-restriction'
-//...
 
+//...
 app.use(
   '*',
   ipRestriction(getConnInfo, {
