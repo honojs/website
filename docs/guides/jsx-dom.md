@@ -35,7 +35,7 @@ function App() {
 }
 
 const root = document.getElementById('root')
-render(<App />, root)
+render(<App />, root!)
 ```
 
 ## `render()`
@@ -136,8 +136,7 @@ You can use it with the `keyframes()`, The `::view-transition-old()` is converte
 
 ```tsx
 import { useState, startViewTransition } from 'hono/jsx'
-import { viewTransition } from 'hono/jsx/dom/css'
-import { css, keyframes, Style } from 'hono/css'
+import { css, keyframes, Style, viewTransition } from 'hono/css'
 
 const rotate = keyframes`
   from {
@@ -205,8 +204,7 @@ When this hook is used, the Component is evaluated at the following two times.
 
 ```tsx
 import { useState, useViewTransition } from 'hono/jsx'
-import { viewTransition } from 'hono/jsx/dom/css'
-import { css, keyframes, Style } from 'hono/css'
+import { css, keyframes, Style, viewTransition } from 'hono/css'
 
 const rotate = keyframes`
   from {
