@@ -5,7 +5,7 @@ This middleware protects against CSRF attacks by checking both the `Origin` head
 The middleware only validates requests that:
 
 - Use unsafe HTTP methods (not GET, HEAD, or OPTIONS)
-- Have content types that can be sent by HTML forms (`application/x-www-form-urlencoded`, `multipart/form-data`, or `text/plain`)
+- Have one of the following content types: `application/x-www-form-urlencoded`, `multipart/form-data`, `text/plain`, or `text/ping`
 
 Old browsers that do not send `Origin` headers, or environments that use reverse proxies to remove these headers, may not work well. In such environments, use other CSRF token methods.
 
@@ -79,7 +79,7 @@ Specify allowed origins for CSRF protection.
 
 - **`string`**: Single allowed origin (e.g., `'https://example.com'`)
 - **`string[]`**: Array of allowed origins
-- **`Function`**: Custom handler `(origin: string, context: Context) => boolean` for flexible origin validation and bypass logic
+- **`Function`**: Custom handler `(origin: string, context: Context) => boolean | Promise<boolean>` for flexible origin validation and bypass logic
 
 **Default**: Only same origin as the request URL
 
@@ -91,7 +91,7 @@ Specify allowed Sec-Fetch-Site header values for CSRF protection using [Fetch Me
 
 - **`string`**: Single allowed value (e.g., `'same-origin'`)
 - **`string[]`**: Array of allowed values (e.g., `['same-origin', 'none']`)
-- **`Function`**: Custom handler `(secFetchSite: string, context: Context) => boolean` for flexible validation
+- **`Function`**: Custom handler `(secFetchSite: string, context: Context) => boolean | Promise<boolean>` for flexible validation
 
 **Default**: Only allows `'same-origin'`
 
