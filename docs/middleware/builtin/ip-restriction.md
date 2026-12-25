@@ -36,7 +36,6 @@ Pass the `getConninfo` from the [ConnInfo helper](/docs/helpers/conninfo) approp
 ```ts
 import { getConnInfo } from '@hono/deno'
 import { ipRestriction } from 'hono/ip-restriction'
-
 //...
 
 app.use(
@@ -62,6 +61,27 @@ Follow the instructions below for writing rules.
 - `::1` - Static IP Address
 - `::1/10` - CIDR Notation
 - `*` - ALL Addresses
+
+### Function
+
+A rule can also be a function. It receives an object with the
+client's `addr` and `type` (`'IPv4'` or `'IPv6'`) and returns
+`true` if the address matches. Function rules can be mixed with
+string rules in the same list, which is useful when the decision
+depends on more than an address range, for example an allowlist
+maintained elsewhere:
+
+```ts
+app.use(
+  '*',
+  ipRestriction(getConnInfo, {
+    allowList: [
+      '127.0.0.1',
+      ({ addr, type }) => type === 'IPv4' && isAllowed(addr),
+    ],
+  })
+)
+```
 
 ## Error handling
 
