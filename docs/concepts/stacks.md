@@ -99,8 +99,10 @@ Then, magically, completion works and the endpoint path and request type are sug
 
 ![](/images/sc03.gif)
 
+If your server code is in `server.ts`, import its type with a `.js` specifier. TypeScript with `module: "NodeNext"` resolves it to the TypeScript source.
+
 ```ts
-import type { AppType } from './server'
+import type { AppType } from './server.js'
 import { hc } from 'hono/client'
 
 const client = hc<AppType>('/api')
