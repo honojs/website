@@ -280,6 +280,10 @@ export const sidebarsExamples = (): DefaultTheme.SidebarItem[] => [
         link: '/examples/file-upload',
       },
       {
+        text: 'Background job on Node.js',
+        link: '/examples/background-job',
+      },
+      {
         text: 'Bind a reverse proxy',
         link: '/examples/behind-reverse-proxy',
       },
