@@ -14,28 +14,29 @@ It introduces a delightful developer experience. Vite's dev server is fast, and 
 
 A starter for Cloudflare Pages is available.
 Start your project with "create-hono" command.
+Use version 0.18, as later versions do not include the `cloudflare-pages` template.
 Select `cloudflare-pages` template for this example.
 
 ::: code-group
 
 ```sh [npm]
-npm create hono@latest my-app
+npm create hono@0.18 my-app
 ```
 
 ```sh [yarn]
-yarn create hono my-app
+yarn create hono@0.18 my-app
 ```
 
 ```sh [pnpm]
-pnpm create hono my-app
+pnpm create hono@0.18 my-app
 ```
 
 ```sh [bun]
-bun create hono@latest my-app
+bun create hono@0.18 my-app
 ```
 
 ```sh [deno]
-deno init --npm hono my-app
+deno init --npm hono@0.18 my-app
 ```
 
 :::
@@ -209,7 +210,7 @@ Edit the `vite.config.ts`:
 ```ts
 import devServer from '@hono/vite-dev-server'
 import adapter from '@hono/vite-dev-server/cloudflare'
-import build from '@hono/vite-cloudflare-pages'
+import build from '@hono/vite-build/cloudflare-pages'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -278,7 +279,7 @@ app.get('/', (c) => {
 In order to build the script properly, you can use the example config file `vite.config.ts` as shown below.
 
 ```ts
-import pages from '@hono/vite-cloudflare-pages'
+import pages from '@hono/vite-build/cloudflare-pages'
 import devServer from '@hono/vite-dev-server'
 import { defineConfig } from 'vite'
 
