@@ -24,11 +24,13 @@ function capitalizeDelimiter(str: string) {
 async function generateLLMDocs() {
   const outputListFile = path.resolve('public/llms.txt')
 
-  const optionalFiles = await glob('**/*.md', { cwd: docsDir })
+  const optionalFiles = (
+    await Array.fromAsync(glob('**/*.md', { cwd: docsDir }))
+  ).sort()
 
   const optionals: string[] = []
 
-  for await (const file of optionalFiles) {
+  for (const file of optionalFiles) {
     optionals.push(
       `- [${capitalizeDelimiter(extractLabel(file)).replace(/-/, ' ')}](https://hono.dev/docs/${sliceExt(file)})`
     )
@@ -59,7 +61,9 @@ async function generateLLMDocs() {
   console.log(`< Output '${outputListFile}' `)
 
   const outputFullFile = path.resolve('public/llms-full.txt')
-  const files = await glob('**/*.md', { cwd: docsDir })
+  const files = (
+    await Array.fromAsync(glob('**/*.md', { cwd: docsDir }))
+  ).sort()
 
   const fullContent = await generateContent(
     files,
@@ -73,11 +77,15 @@ async function generateLLMDocs() {
   const outputTinyFile = path.resolve('public/llms-small.txt')
 
   const tinyExclude = ['concepts', 'helpers', 'middleware']
-  const tinyFiles = await glob('**/*.md', {
-    cwd: docsDir,
-    exclude: (filename: string) =>
-      tinyExclude.some((exclude) => filename.startsWith(exclude)),
-  })
+  const tinyFiles = (
+    await Array.fromAsync(
+      glob('**/*.md', {
+        cwd: docsDir,
+        exclude: (filename: string) =>
+          tinyExclude.some((exclude) => filename.startsWith(exclude)),
+      })
+    )
+  ).sort()
 
   const tinyContent = await generateContent(
     tinyFiles,
@@ -90,13 +98,13 @@ async function generateLLMDocs() {
 }
 
 async function generateContent(
-  files: NodeJS.AsyncIterator<string>,
+  files: string[],
   docsDir: string,
   header: string
 ): Promise<string> {
   let content = header + '# Start of Hono documentation\n'
 
-  for await (const file of files) {
+  for (const file of files) {
     console.log(`> Writing '${file}' `)
     const fileContent = fs.readFileSync(
       path.resolve(docsDir, file),
@@ -108,4 +116,7 @@ async function generateContent(
   return content
 }
 
-generateLLMDocs().catch(console.error)
+generateLLMDocs().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})
