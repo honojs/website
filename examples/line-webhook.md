@@ -19,7 +19,7 @@ LINE_CHANNEL_SECRET=xxx
 LINE_CHANNEL_ACCESS_TOKEN=xxx
 ```
 
-Declare them as secrets in `cloudflare.config.ts`. The SDK uses Node.js APIs, so add the `nodejs_compat` flag too:
+Declare them as secrets in `cloudflare.config.ts`:
 
 ```ts [cloudflare.config.ts]
 import { bindings, defineConfig } from 'cf/config'
@@ -29,7 +29,6 @@ export default defineConfig({
   worker: {
     name: 'my-app',
     compatibilityDate: '2026-12-17',
-    compatibilityFlags: ['nodejs_compat'],
     entrypoint,
     env: {
       LINE_CHANNEL_SECRET: bindings.secret(),
