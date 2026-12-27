@@ -110,3 +110,4 @@ Most of this middleware leverages external libraries.
 - [tsyringe](https://github.com/honojs/middleware/tree/main/packages/tsyringe)
 - [UniRate (Currency exchange rates & conversion)](https://unirateapi.com) ([GitHub](https://github.com/UniRate-API/hono-unirate))
 - [User Agent based Blocker](https://github.com/honojs/middleware/tree/main/packages/ua-blocker)
+- [UsageRail (API keys, rate limits, quotas and usage metering)](https://usagerail.com/docs/hono)
