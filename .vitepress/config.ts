@@ -354,6 +354,10 @@ export const sidebarsExamples = (): DefaultTheme.SidebarItem[] => [
         link: '/examples/stripe-webhook',
       },
       {
+        text: 'LINE Webhook',
+        link: '/examples/line-webhook',
+      },
+      {
         text: 'Prisma on Cloudflare',
         link: '/examples/prisma',
       },
