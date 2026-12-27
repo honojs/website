@@ -1,6 +1,8 @@
 /top / 301
 /snippets/top /snippets/ 301
 
+/docs/getting-started/cloudflare-pages /docs/getting-started/cloudflare-workers 301
+/getting-started/cloudflare-pages /docs/getting-started/cloudflare-workers 301
 /api/* /docs/api/:splat 301
 /concepts/* /docs/concepts/:splat 301
 /getting-started/* /docs/getting-started/:splat 301
