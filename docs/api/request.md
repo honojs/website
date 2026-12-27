@@ -269,59 +269,6 @@ Available targets are below.
 
 See the [Validation section](/docs/guides/validation) for usage examples.
 
-## routePath
-
-::: warning
-**Deprecated in v4.8.0**: This property is deprecated. Use `routePath()` from [Route Helper](/docs/helpers/route) instead.
-:::
-
-You can retrieve the registered path within the handler like this:
-
-```ts twoslash
-import { Hono } from 'hono'
-const app = new Hono()
-// ---cut---
-app.get('/posts/:id', (c) => {
-  return c.json({ path: c.req.routePath })
-})
-```
-
-If you access `/posts/123`, it will return `/posts/:id`:
-
-```json
-{ "path": "/posts/:id" }
-```
-
-## matchedRoutes
-
-::: warning
-**Deprecated in v4.8.0**: This property is deprecated. Use `matchedRoutes()` from [Route Helper](/docs/helpers/route) instead.
-:::
-
-It returns matched routes within the handler, which is useful for debugging.
-
-```ts twoslash
-import { Hono } from 'hono'
-const app = new Hono()
-// ---cut---
-app.use(async function logger(c, next) {
-  await next()
-  c.req.matchedRoutes.forEach(({ handler, method, path }, i) => {
-    const name =
-      handler.name ||
-      (handler.length < 2 ? '[handler]' : '[middleware]')
-    console.log(
-      method,
-      ' ',
-      path,
-      ' '.repeat(Math.max(10 - path.length, 0)),
-      name,
-      i === c.req.routeIndex ? '<- respond from here' : ''
-    )
-  })
-})
-```
-
 ## path
 
 The request pathname.

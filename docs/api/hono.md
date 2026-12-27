@@ -24,8 +24,6 @@ An instance of `Hono` has the following methods.
 - app.**basePath**(path)
 - app.**notFound**(handler)
 - app.**onError**(err, handler)
-- app.**mount**(path, anotherApp, \[options\])
-- app.**fire**()
 - app.**fetch**(request, env, event)
 - app.**request**(path, options)
 
@@ -65,24 +63,6 @@ app.onError((err, c) => {
 ::: info
 If both a parent app and its routes have `onError` handlers, the route-level handlers get priority.
 :::
-
-## fire()
-
-::: warning
-**`app.fire()` is deprecated**. Use `fire()` from `@hono/service-worker` instead. See the [Service Worker documentation](/docs/getting-started/service-worker) for details.
-:::
-
-`app.fire()` automatically adds a global `fetch` event listener.
-
-This can be useful for environments that adhere to the [Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API), such as [non-ES module Cloudflare Workers](https://developers.cloudflare.com/workers/reference/migrate-to-module-workers/).
-
-`app.fire()` executes the following for you:
-
-```ts
-addEventListener('fetch', (event: FetchEventLike): void => {
-  event.respondWith(this.dispatch(...))
-})
-```
 
 ## fetch()
 
@@ -156,55 +136,6 @@ test('POST /message is ok', async () => {
   })
   const res = await app.request(req)
   expect(res.status).toBe(201)
-})
-```
-
-## mount()
-
-::: warning
-**`app.mount()` is deprecated**. Use the [Mount Middleware](/docs/middleware/builtin/mount) instead.
-:::
-
-The `mount()` allows you to mount applications built with other frameworks into your Hono application.
-
-```ts
-import { Router as IttyRouter } from 'itty-router'
-import { Hono } from 'hono'
-
-// Create itty-router application
-const ittyRouter = IttyRouter()
-
-// Handle `GET /itty-router/hello`
-ittyRouter.get('/hello', () => new Response('Hello from itty-router'))
-
-// Hono application
-const app = new Hono()
-
-// Mount!
-app.mount('/itty-router', ittyRouter.handle)
-```
-
-By default, `mount()` passes a new `Request` with the mount path removed from its URL. Provide a `replaceRequest` function to control which `Request` is passed to the mounted application:
-
-```ts twoslash
-import { Hono } from 'hono'
-const app = new Hono()
-const handler = (request: Request) => new Response(request.url)
-// ---cut---
-app.mount('/app', handler, {
-  replaceRequest: (originalRequest) => originalRequest,
-})
-```
-
-To pass the original `Request` unchanged, set `replaceRequest` to `false` as a shorthand for the function above:
-
-```ts twoslash
-import { Hono } from 'hono'
-const app = new Hono()
-const handler = (request: Request) => new Response(request.url)
-// ---cut---
-app.mount('/app', handler, {
-  replaceRequest: false,
 })
 ```
 
