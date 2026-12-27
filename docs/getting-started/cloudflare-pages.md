@@ -24,7 +24,7 @@ npm create hono@0.18 my-app
 ```
 
 ```sh [yarn]
-yarn create hono@0.18 my-app
+npx create-hono@0.18 my-app
 ```
 
 ```sh [pnpm]
