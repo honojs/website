@@ -37,7 +37,7 @@ const route = app.post(
 ```
 
 > [!TIP]
-> The [Standard Schema Validator](https://github.com/honojs/middleware/tree/main/packages/standard-validator) works as well, so you can use any Standard Schema library such as Valibot.
+> The Standard Schema Validator works with any Standard Schema library, so you can also use a library such as Valibot.
 
 Then, export the type to share the API spec with the Client.
 
