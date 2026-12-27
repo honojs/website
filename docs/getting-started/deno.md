@@ -233,7 +233,7 @@ When using third-party middleware, you may need to use Hono from the same regist
   "imports": {
     "hono": "npm:hono",
     "zod": "npm:zod",
-    "@hono/zod-validator": "npm:@hono/zod-validator"
+    "@hono/standard-validator": "npm:@hono/standard-validator"
   }
 }
 ```
@@ -245,7 +245,7 @@ We also provide many third-party middleware packages on [JSR](https://jsr.io/@ho
   "imports": {
     "hono": "jsr:@hono/hono",
     "zod": "npm:zod",
-    "@hono/zod-validator": "jsr:@hono/zod-validator"
+    "@hono/standard-validator": "jsr:@hono/standard-validator"
   }
 }
 ```
