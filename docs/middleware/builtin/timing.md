@@ -69,6 +69,34 @@ app.use(
 )
 ```
 
+### Descriptions and precision
+
+`setMetric()`, `startTime()` and `wrapTime()` accept an optional
+description, shown as the `desc` parameter in the `Server-Timing`
+header. `setMetric()`, `endTime()` and `wrapTime()` accept a
+`precision`: the number of decimal places kept in the duration,
+which defaults to `1`.
+
+```ts
+// description and precision on a fixed value
+setMetric(c, 'custom', 23.876, 'My custom Metric', 2)
+// custom;dur=23.88;desc="My custom Metric"
+
+// description on startTime, precision on endTime
+startTime(c, 'db', 'Database query')
+const data = await db.findMany(...)
+endTime(c, 'db', 2)
+
+// wrapTime takes both after the promise
+const rows = await wrapTime(
+  c,
+  'db',
+  db.findMany(...),
+  'Database query',
+  2
+)
+```
+
 ## Result
 
 ![](/images/timing-example.png)
