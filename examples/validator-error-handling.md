@@ -38,4 +38,3 @@ app.post(
 - [Zod Validator](https://github.com/honojs/middleware/tree/main/packages/zod-validator)
 - [Valibot Validator](https://github.com/honojs/middleware/tree/main/packages/valibot-validator)
 - [Typebox Validator](https://github.com/honojs/middleware/tree/main/packages/typebox-validator)
-- [Typia Validator](https://github.com/honojs/middleware/tree/main/packages/typia-validator)
