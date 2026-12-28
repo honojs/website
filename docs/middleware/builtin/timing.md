@@ -71,10 +71,11 @@ app.use(
 
 ### Descriptions and precision
 
-The metric helpers accept an optional description, shown as the
-`desc` parameter in the `Server-Timing` header, and the timed
-variants accept a `precision`: the number of decimal places kept
-in the duration, which defaults to `1`.
+`setMetric()`, `startTime()` and `wrapTime()` accept an optional
+description, shown as the `desc` parameter in the `Server-Timing`
+header. `setMetric()`, `endTime()` and `wrapTime()` accept a
+`precision`: the number of decimal places kept in the duration,
+which defaults to `1`.
 
 ```ts
 // description and precision on a fixed value
