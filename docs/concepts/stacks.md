@@ -181,7 +181,7 @@ import {
   QueryClient,
   QueryClientProvider,
 } from '@tanstack/react-query'
-import type { AppType } from '../functions/api/[[route]]'
+import type { AppType } from './index'
 import {
   hc,
   type InferResponseType,
