@@ -60,6 +60,7 @@ const sidebars = (): DefaultTheme.SidebarItem[] => [
         link: '/docs/getting-started/google-cloud-run',
       },
       { text: 'Fly.io', link: '/docs/getting-started/flyio' },
+      { text: 'Eurobase', link: '/docs/getting-started/eurobase' },
       {
         text: 'Azure Functions',
         link: '/docs/getting-started/azure-functions',
