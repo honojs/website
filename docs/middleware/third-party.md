@@ -22,15 +22,9 @@ Most of this middleware leverages external libraries.
 
 ### Validators
 
-- [Ajv Validator](https://github.com/honojs/middleware/tree/main/packages/ajv-validator)
 - [AllSwap Crypto Address Validator](https://allswap.io/tools/address-validator) ([GitHub](https://github.com/zhangglnuo-art/hono-address-validator))
-- [ArkType Validator](https://github.com/honojs/middleware/tree/main/packages/arktype-validator)
-- [Class Validator](https://github.com/honojs/middleware/tree/main/packages/class-validator)
-- [Conform Validator](https://github.com/honojs/middleware/tree/main/packages/conform-validator)
-- [Effect Schema Validator](https://github.com/honojs/middleware/tree/main/packages/effect-validator)
 - [Standard Schema Validator](https://github.com/honojs/middleware/tree/main/packages/standard-validator)
 - [TypeBox Validator](https://github.com/honojs/middleware/tree/main/packages/typebox-validator)
-- [Typia Validator](https://github.com/honojs/middleware/tree/main/packages/typia-validator)
 - [unknownutil Validator](https://github.com/ryoppippi/hono-unknownutil-validator)
 - [Valibot Validator](https://github.com/honojs/middleware/tree/main/packages/valibot-validator)
 - [VeerSwap Address Validator](https://github.com/naonao7k7k-cloud/hono-veerswap-address-validator)
