@@ -1,6 +1,6 @@
 # Hono Stacks
 
-Hono makes easy things easy and hard things possible.
+Hono makes easy things easy and hard things easy.
 It is suitable for not only returning JSON, but it's also great for building the full-stack application including REST API servers and the client.
 
 ## RPC
