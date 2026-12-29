@@ -134,7 +134,7 @@ const body = await c.req.parseBody()
 body['foo[]']
 ```
 
-`body['foo[]']` is always `(string | File)[]`.
+`body['foo[]']` is always `(string | File)[]` when the key is present.
 
 `[]` postfix is required.
 
@@ -152,8 +152,38 @@ body['foo']
 
 `all` option is disabled by default.
 
-- If `body['foo']` is multiple files, it will be parsed to `(string | File)[]`.
-- If `body['foo']` is single file, it will be parsed to `(string | File)`.
+- If `body['foo']` has multiple files or fields, it will be parsed to `(string | File)[]`.
+- If `body['foo']` has a single file or field, it will be parsed to `(string | File)`.
+
+### Missing, single, and repeated text fields
+
+With `all: true`, the shape of a text field depends on how many values were submitted.
+
+```ts twoslash
+import { Context } from 'hono'
+declare const c: Context
+// ---cut---
+const body = await c.req.parseBody({ all: true })
+body['layer']
+body['layer[]']
+```
+
+| Submitted values per key | `body['layer']` | `body['layer[]']` |
+| ------------------------ | --------------- | ----------------- |
+| None                     | `undefined`     | `undefined`       |
+| One                      | `string`        | array of one      |
+| Five                     | array of five   | array of five     |
+
+Prefer `body['layer[]']` when you want an array even for a single value.
+
+Checking `.length` directly does not tell you how many values were submitted. With `all: true`, a single `layer=strap` and five repeated `layer` entries both have `body['layer'].length === 5`: the first counts characters (`'strap'.length === 5`), while the second counts entries. Count the entries instead:
+
+```ts
+type Field = string | File | (string | File)[]
+
+const countEntries = (value: Field | undefined) =>
+  value === undefined ? 0 : Array.isArray(value) ? value.length : 1
+```
 
 ### Dot notation
 
