@@ -221,7 +221,7 @@ API_TOKEN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
 Then get it from `c.env.API_TOKEN`.
 
 ::: info
-By default, `process.env` is not available in Cloudflare Workers, so it is recommended to get environment variables from `c.env`. If you want to use it, you need to enable [`nodejs_compat_populate_process_env`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-auto-populating-processenv) flag. You can also import `env` from `cloudflare:workers`. For details, please see [How to access `env` on Cloudflare docs](https://developers.cloudflare.com/workers/runtime-apis/bindings/#how-to-access-env)
+It is recommended to get environment variables from `c.env`, which works with every compatibility date. Variables and secrets are also available in `process.env` by default if your compatibility date is `2026-08-04` or later. For dates from `2025-04-01`, add the [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) flag. For earlier dates, also add the [`nodejs_compat_populate_process_env`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-auto-populating-processenv) flag. You can also import `env` from `cloudflare:workers`. For details, please see [How to access `env` on Cloudflare docs](https://developers.cloudflare.com/workers/runtime-apis/bindings/#how-to-access-env)
 :::
 
 ## Using Variables in Middleware
