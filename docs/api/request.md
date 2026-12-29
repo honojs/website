@@ -157,7 +157,7 @@ body['foo']
 
 ### Missing, single, and repeated text fields
 
-With `all: true`, a text field keeps the shape it was submitted in: a single value stays a `string`, and repeated values become a `string[]` (typed as `(string | File)[]`). A key that was not submitted is `undefined`.
+With `all: true`, the shape of a text field depends on how many values were submitted.
 
 ```ts twoslash
 import { Context } from 'hono'
@@ -174,7 +174,7 @@ body['layer[]']
 | One                      | `string`        | array of one      |
 | Five                     | array of five   | array of five     |
 
-`body['layer[]']` is an array whenever the key is present, even with a single value, so prefer it when you always want an array.
+Prefer `body['layer[]']` when you want an array even for a single value.
 
 Checking `.length` directly does not tell you how many values were submitted. With `all: true`, a single `layer=strap` and five repeated `layer` entries both have `body['layer'].length === 5`: the first counts characters (`'strap'.length === 5`), while the second counts entries. Count the entries instead:
 
@@ -184,8 +184,6 @@ type Field = string | File | (string | File)[]
 const countEntries = (value: Field | undefined) =>
   value === undefined ? 0 : Array.isArray(value) ? value.length : 1
 ```
-
-`countEntries(body['layer'])` is `0` when the field is missing, `1` when it was submitted once, and the number of submitted values otherwise.
 
 ### Dot notation
 
