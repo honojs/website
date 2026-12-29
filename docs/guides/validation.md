@@ -308,7 +308,7 @@ Import `sValidator` from the package:
 import { sValidator } from '@hono/standard-validator'
 ```
 
-### With Zod
+### Zod via Standard Schema
 
 You can use Zod with the Standard Schema validator:
 
