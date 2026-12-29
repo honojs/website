@@ -33,6 +33,23 @@ const errorResponse = new Response('Unauthorized', {
 throw new HTTPException(401, { res: errorResponse })
 ```
 
+An exception with `res` can make a response only once, because the body of `res` can be read only once. Create both the exception and the `Response` inside it every time:
+
+```ts twoslash
+import { HTTPException } from 'hono/http-exception'
+// ---cut---
+const unauthorized = () =>
+  new HTTPException(401, {
+    res: new Response('Unauthorized', {
+      headers: { Authenticate: 'error="invalid_token"' },
+    }),
+  })
+
+throw unauthorized()
+```
+
+An exception with only `message` can be reused.
+
 ### Cause
 
 In either case, you can use the [`cause`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause) option to add arbitrary data to the HTTPException.
@@ -57,6 +74,8 @@ app.post('/login', async (c) => {
 ## Handling HTTPExceptions
 
 You can handle uncaught HTTPExceptions with [`app.onError`](/docs/api/hono#error-handling). They include a `getResponse` method that returns a new `Response` created from the error `status`, and either the error `message`, or the [custom response](#custom-response) set when the error was thrown.
+
+For an exception with `res`, call `getResponse` only once.
 
 ```ts twoslash
 import { Hono } from 'hono'
