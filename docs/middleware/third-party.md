@@ -86,6 +86,7 @@ Most of this middleware leverages external libraries.
 
 ### Utilities
 
+- [ArkEnv (Environment variable validation)](https://arkenv.js.org/docs/guides/use-with-hono?ref=hono) ([GitHub](https://github.com/yamcodes/arkenv))
 - [Event Emitter](https://github.com/honojs/middleware/tree/main/packages/event-emitter)
 - [Geo](https://github.com/ktkongtong/hono-geo-middleware/tree/main/packages/middleware)
 - [Guard Core (IP filtering, rate limiting, attack detection)](https://github.com/Guard-Core/guard-core-ts/tree/master/packages/hono)
