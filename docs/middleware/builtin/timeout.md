@@ -56,6 +56,10 @@ app.get('/api/long-process', async (c) => {
 })
 ```
 
+::: warning
+Pass a custom exception with `res` as a factory function, not as an instance. An exception with `res` [can make a response only once](/docs/api/exception#custom-response).
+:::
+
 ::: tip Fresh error stacks
 
 Use a factory when timeout errors are reported to an observability service:
