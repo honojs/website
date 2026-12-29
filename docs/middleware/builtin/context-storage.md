@@ -5,7 +5,7 @@ The Context Storage Middleware stores the Hono `Context` in the `AsyncLocalStora
 ::: info
 **Note** This middleware uses `AsyncLocalStorage`. The runtime should support it.
 
-**Cloudflare Workers**: To enable `AsyncLocalStorage`, add the [`nodejs_compat` or `nodejs_als` flag](https://developers.cloudflare.com/workers/configuration/compatibility-dates/#nodejs-compatibility-flag) to your `wrangler.toml` file.
+**Cloudflare Workers**: `AsyncLocalStorage` is available by default for compatibility dates of `2026-08-04` or later. For earlier dates, set the [`nodejs_compat` compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag) in your Wrangler configuration, or set [`nodejs_als`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-asynclocalstorage) to enable only `AsyncLocalStorage`.
 :::
 
 ## Import
