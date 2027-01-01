@@ -15,11 +15,15 @@ You can use Hono as the router in your Cloudflare Worker, calling RPCs (Remote P
 import { DurableObject } from 'cloudflare:workers'
 import { Hono } from 'hono'
 
-export class Counter extends DurableObject {
+type Bindings = {
+  COUNTER: DurableObjectNamespace<Counter>
+}
+
+export class Counter extends DurableObject<Bindings> {
   // In-memory state
   value = 0
 
-  constructor(ctx: DurableObjectState, env: unknown) {
+  constructor(ctx: DurableObjectState, env: Bindings) {
     super(ctx, env)
 
     // `blockConcurrencyWhile()` ensures no requests are delivered until initialization completes.
@@ -47,10 +51,6 @@ export class Counter extends DurableObject {
 }
 
 // Create a new Hono app to handle incoming HTTP requests
-type Bindings = {
-  COUNTER: DurableObjectNamespace<Counter>
-}
-
 const app = new Hono<{ Bindings: Bindings }>()
 
 // Add routes to interact with the Durable Object
