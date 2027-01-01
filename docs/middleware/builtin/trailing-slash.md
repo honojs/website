@@ -1,8 +1,8 @@
 # Trailing Slash Middleware
 
-This middleware handles Trailing Slash in the URL on a GET request.
+This middleware redirects `GET` and `HEAD` requests with a `301` response.
 
-`appendTrailingSlash` redirects the URL to which it added the Trailing Slash if the content was not found. Also, `trimTrailingSlash` will remove the Trailing Slash.
+`appendTrailingSlash` adds a trailing slash to the path. `trimTrailingSlash` removes it. By default, both redirect only when the response status is `404`.
 
 ## Import
 
@@ -57,7 +57,7 @@ This option is available for both `trimTrailingSlash` and `appendTrailingSlash`.
 
 ### <Badge type="info" text="optional" /> skip: `(path: string) => boolean`
 
-A function that determines whether the redirect should be skipped based on the request path. If the function returns `true`, the redirect will be skipped. This is useful when you want to exclude certain paths, such as those with file extensions, from being redirected.
+Only `appendTrailingSlash` supports this option. Return `true` to skip the redirect for a given path. For example, you can skip paths with file extensions:
 
 ```ts
 app.use(
@@ -66,9 +66,3 @@ app.use(
   })
 )
 ```
-
-This option is available for both `trimTrailingSlash` and `appendTrailingSlash`.
-
-## Note
-
-It will be enabled when the request method is `GET` and the response status is `404`.
