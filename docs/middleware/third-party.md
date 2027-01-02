@@ -43,6 +43,7 @@ Most of this middleware leverages external libraries.
 ### Development
 
 - [apiprofiler (Per-request profiler: SQL, N+1 detection, timeline)](https://github.com/jul6art/apiprofiler/tree/master/packages/hono)
+- [Before Launch (Checks every page of an app in a test: broken links, noindex, titles)](https://launchyay.com/check) ([GitHub](https://github.com/LaunchYay/hono-before-launch))
 - [ESLint Config](https://github.com/honojs/middleware/tree/main/packages/eslint-config)
 - [hono-testkit](https://github.com/md-sagban/hono-testkit)
 - [SSG Plugin Essential](https://github.com/honojs/middleware/tree/main/packages/ssg-plugins-essential)
